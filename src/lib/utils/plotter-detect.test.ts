@@ -1,36 +1,64 @@
-import { describe, it, expect } from "vitest";
-import { dedupeDiscovered, type DedupableDevice } from "./plotter-detect";
+import { describe, it, expect } from 'vitest';
+import { getCompatibilityStatus, compatLabel, dedupeDiscovered, matchPortToPreset } from './plotter-detect';
 
-const CH340 = { vendorId: 0x1a86, productId: 0x7523 };
-const usb = (x: Partial<DedupableDevice> = {}): DedupableDevice => ({ source: "usb", ...x });
-const agent = (x: Partial<DedupableDevice> = {}): DedupableDevice => ({ source: "agent", portPath: "COM7", ...CH340, ...x });
+describe('getCompatibilityStatus', () => {
+	it('is ok comfortably inside the limit', () => expect(getCompatibilityStatus(610, 15)).toBe('ok'));
+	it('is tight within 5% of the limit and ok exactly at 95%', () => {
+		expect(getCompatibilityStatus(1000, 38.5 / 1.0 * 1)).toBe('tight');
+		expect(getCompatibilityStatus(1000, (950 / 25.4))).toBe('ok');
+	});
+	it('fits exactly at the limit but overflows past it', () => {
+		expect(getCompatibilityStatus(254, 10)).toBe('tight');
+		expect(getCompatibilityStatus(254, 10.01)).toBe('overflow');
+	});
+	it('labels each status', () => {
+		expect(compatLabel('ok')).toBe('Compatible');
+		expect(compatLabel('tight')).toBe('Near limit');
+		expect(compatLabel('overflow')).toBe('Too wide');
+	});
+});
 
-describe("dedupeDiscovered", () => {
-	it("folds a USB Direct card without a VID into the one that has it", () => {
-		const out = dedupeDiscovered([usb(CH340), usb()]);
+describe('matchPortToPreset', () => {
+	it('returns null with no ids', () => expect(matchPortToPreset()).toBeNull());
+	it('explains an unknown vendor, hex-formatted', () => {
+		const m = matchPortToPreset(0xffff, 0x1)!;
+		expect(m.confidence).toBe('generic');
+		expect(m.detail).toContain('VID FFFF:PID 0001');
+	});
+	it('still works with only a product id', () => {
+		expect(matchPortToPreset(undefined, 5)!.detail).toBe('USB device — no vendor ID available');
+	});
+});
+
+describe('dedupeDiscovered', () => {
+	const usb = (o: object = {}) => ({ source: 'usb' as const, ...o });
+	const agent = (o: object = {}) => ({ source: 'agent' as const, ...o });
+	it('keeps unrelated devices', () => {
+		const list = [usb({ vendorId: 1, productId: 1 }), agent({ vendorId: 2, productId: 2 })];
+		expect(dedupeDiscovered(list)).toHaveLength(2);
+	});
+	it('folds a USB card with the same VID:PID into the agent card', () => {
+		const out = dedupeDiscovered([usb({ vendorId: 1, productId: 2 }), agent({ vendorId: 1, productId: 2, manufacturer: 'Roland' })]);
 		expect(out).toHaveLength(1);
-		expect(out[0].vendorId).toBe(CH340.vendorId);
+		expect(out[0].source).toBe('agent');
 	});
-
-	it("shows the Cut Agent card when the same cutter is also a USB Direct card", () => {
-		const out = dedupeDiscovered([agent({ manufacturer: "wch.cn" }), usb(CH340), usb()]);
-		expect(out).toHaveLength(1);
-		expect(out[0].source).toBe("agent");
-	});
-
-	it("keeps a connected state when the connected card is folded away", () => {
-		const out = dedupeDiscovered([agent(), usb({ ...CH340, status: "connected" })]);
-		expect(out).toHaveLength(1);
-		expect(out[0].status).toBe("connected");
-	});
-
-	it("never folds identical cutters into each other", () => {
-		const out = dedupeDiscovered([agent({ portPath: "COM7" }), agent({ portPath: "COM9" }), usb(CH340), usb(CH340)]);
-		expect(out).toHaveLength(4);
-	});
-
-	it("does not fold a no-VID card when several USB cards have VIDs", () => {
-		const out = dedupeDiscovered([usb(CH340), usb({ vendorId: 0x0403, productId: 0x6001 }), usb()]);
+	it('never merges two identical cutters', () => {
+		const out = dedupeDiscovered([usb({ vendorId: 1, productId: 2 }), usb({ vendorId: 1, productId: 2 }), agent({ vendorId: 1, productId: 2 })]);
 		expect(out).toHaveLength(3);
+	});
+	it('folds a no-VID card into the only VID card, preserving connected status', () => {
+		const keeper = usb({ vendorId: 1, productId: 2 });
+		const out = dedupeDiscovered([usb({ status: 'connected' }), keeper]);
+		expect(out).toHaveLength(1);
+		expect((out[0] as any).status).toBe('connected');
+	});
+	it('does not fold a no-VID card when there are several VID cards', () => {
+		const out = dedupeDiscovered([usb(), usb({ vendorId: 1, productId: 1 }), usb({ vendorId: 2, productId: 2 })]);
+		expect(out).toHaveLength(3);
+	});
+	it('does not mutate its input list', () => {
+		const list = [usb({ vendorId: 1, productId: 2 }), agent({ vendorId: 1, productId: 2 })];
+		dedupeDiscovered(list);
+		expect(list).toHaveLength(2);
 	});
 });

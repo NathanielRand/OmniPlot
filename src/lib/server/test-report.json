@@ -1,23 +1,23 @@
 {
-	"generatedAt": "2026-12-24T03:37:56.338Z",
-	"commit": "a750d36",
+	"generatedAt": "2026-12-24T04:50:52.714Z",
+	"commit": "d02d646",
 	"branch": "dev",
-	"durationMs": 35231,
+	"durationMs": 29797,
 	"success": true,
 	"totals": {
-		"files": 60,
-		"tests": 1092,
-		"passed": 1092,
+		"files": 65,
+		"tests": 1190,
+		"passed": 1190,
 		"failed": 0,
 		"skipped": 0
 	},
 	"coverage": {
-		"lines": 24.84,
-		"statements": 24.31,
-		"branches": 20.27,
-		"functions": 22.4,
-		"lineCount": 19790,
-		"coveredLines": 4916
+		"lines": 27.3,
+		"statements": 26.74,
+		"branches": 22.02,
+		"functions": 25.78,
+		"lineCount": 19806,
+		"coveredLines": 5408
 	},
 	"files": [
 		{
@@ -27,7 +27,7 @@
 			"passed": 12,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 23,
+			"durationMs": 21,
 			"failures": []
 		},
 		{
@@ -37,7 +37,7 @@
 			"passed": 18,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 29,
+			"durationMs": 21,
 			"failures": []
 		},
 		{
@@ -47,7 +47,7 @@
 			"passed": 3,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 7,
+			"durationMs": 3,
 			"failures": []
 		},
 		{
@@ -67,7 +67,7 @@
 			"passed": 3,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 13,
+			"durationMs": 12,
 			"failures": []
 		},
 		{
@@ -77,7 +77,17 @@
 			"passed": 17,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 13,
+			"durationMs": 10,
+			"failures": []
+		},
+		{
+			"file": "src/lib/components/ui/toast-confirm.test.ts",
+			"status": "passed",
+			"tests": 9,
+			"passed": 9,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 333,
 			"failures": []
 		},
 		{
@@ -87,7 +97,7 @@
 			"passed": 15,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 928,
+			"durationMs": 365,
 			"failures": []
 		},
 		{
@@ -97,7 +107,7 @@
 			"passed": 7,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 11,
+			"durationMs": 9,
 			"failures": []
 		},
 		{
@@ -107,7 +117,7 @@
 			"passed": 19,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 34,
+			"durationMs": 24,
 			"failures": []
 		},
 		{
@@ -117,7 +127,17 @@
 			"passed": 4,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 12,
+			"durationMs": 14,
+			"failures": []
+		},
+		{
+			"file": "src/lib/server/billing-health.test.ts",
+			"status": "passed",
+			"tests": 24,
+			"passed": 24,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 37,
 			"failures": []
 		},
 		{
@@ -127,7 +147,7 @@
 			"passed": 9,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 14,
+			"durationMs": 16,
 			"failures": []
 		},
 		{
@@ -137,7 +157,7 @@
 			"passed": 13,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 21,
+			"durationMs": 22,
 			"failures": []
 		},
 		{
@@ -147,7 +167,7 @@
 			"passed": 4,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 15,
+			"durationMs": 14,
 			"failures": []
 		},
 		{
@@ -157,7 +177,7 @@
 			"passed": 22,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 77,
+			"durationMs": 66,
 			"failures": []
 		},
 		{
@@ -167,7 +187,7 @@
 			"passed": 11,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 31,
+			"durationMs": 26,
 			"failures": []
 		},
 		{
@@ -177,7 +197,7 @@
 			"passed": 16,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 44,
+			"durationMs": 41,
 			"failures": []
 		},
 		{
@@ -187,7 +207,7 @@
 			"passed": 31,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 1311,
+			"durationMs": 765,
 			"failures": []
 		},
 		{
@@ -207,7 +227,7 @@
 			"passed": 14,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 4284,
+			"durationMs": 3689,
 			"failures": []
 		},
 		{
@@ -217,7 +237,7 @@
 			"passed": 5,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 67,
+			"durationMs": 60,
 			"failures": []
 		},
 		{
@@ -227,7 +247,7 @@
 			"passed": 7,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 14,
+			"durationMs": 15,
 			"failures": []
 		},
 		{
@@ -237,7 +257,7 @@
 			"passed": 10,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 68,
+			"durationMs": 56,
 			"failures": []
 		},
 		{
@@ -247,7 +267,7 @@
 			"passed": 6,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 14,
+			"durationMs": 15,
 			"failures": []
 		},
 		{
@@ -257,7 +277,7 @@
 			"passed": 27,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 28,
+			"durationMs": 24,
 			"failures": []
 		},
 		{
@@ -267,7 +287,27 @@
 			"passed": 15,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 25,
+			"durationMs": 21,
+			"failures": []
+		},
+		{
+			"file": "src/lib/server/support/match.test.ts",
+			"status": "passed",
+			"tests": 11,
+			"passed": 11,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 21,
+			"failures": []
+		},
+		{
+			"file": "src/lib/stores/small-stores.test.ts",
+			"status": "passed",
+			"tests": 13,
+			"passed": 13,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 3718,
 			"failures": []
 		},
 		{
@@ -277,7 +317,7 @@
 			"passed": 7,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 13,
+			"durationMs": 11,
 			"failures": []
 		},
 		{
@@ -287,7 +327,7 @@
 			"passed": 10,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 21,
+			"durationMs": 12,
 			"failures": []
 		},
 		{
@@ -297,7 +337,7 @@
 			"passed": 3,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 111,
+			"durationMs": 90,
 			"failures": []
 		},
 		{
@@ -307,7 +347,7 @@
 			"passed": 7,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 9,
+			"durationMs": 7,
 			"failures": []
 		},
 		{
@@ -317,7 +357,7 @@
 			"passed": 10,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 15,
+			"durationMs": 11,
 			"failures": []
 		},
 		{
@@ -337,7 +377,7 @@
 			"passed": 31,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 27,
+			"durationMs": 21,
 			"failures": []
 		},
 		{
@@ -357,7 +397,7 @@
 			"passed": 3,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 1376,
+			"durationMs": 1304,
 			"failures": []
 		},
 		{
@@ -367,7 +407,7 @@
 			"passed": 36,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 17593,
+			"durationMs": 16793,
 			"failures": []
 		},
 		{
@@ -377,7 +417,7 @@
 			"passed": 5,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 14,
+			"durationMs": 13,
 			"failures": []
 		},
 		{
@@ -387,7 +427,7 @@
 			"passed": 28,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 115,
+			"durationMs": 117,
 			"failures": []
 		},
 		{
@@ -397,7 +437,7 @@
 			"passed": 50,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 43,
+			"durationMs": 34,
 			"failures": []
 		},
 		{
@@ -407,17 +447,27 @@
 			"passed": 4,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 5,
+			"durationMs": 2,
 			"failures": []
 		},
 		{
 			"file": "src/lib/utils/plotter-detect.test.ts",
 			"status": "passed",
-			"tests": 5,
-			"passed": 5,
+			"tests": 13,
+			"passed": 13,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 8,
+			"durationMs": 6,
+			"failures": []
+		},
+		{
+			"file": "src/lib/utils/plotter-errors.test.ts",
+			"status": "passed",
+			"tests": 33,
+			"passed": 33,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 10,
 			"failures": []
 		},
 		{
@@ -427,7 +477,7 @@
 			"passed": 22,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 31,
+			"durationMs": 21,
 			"failures": []
 		},
 		{
@@ -437,7 +487,7 @@
 			"passed": 38,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 27,
+			"durationMs": 23,
 			"failures": []
 		},
 		{
@@ -447,7 +497,7 @@
 			"passed": 17,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 38,
+			"durationMs": 39,
 			"failures": []
 		},
 		{
@@ -457,7 +507,7 @@
 			"passed": 63,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 498,
+			"durationMs": 605,
 			"failures": []
 		},
 		{
@@ -467,7 +517,7 @@
 			"passed": 21,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 42,
+			"durationMs": 43,
 			"failures": []
 		},
 		{
@@ -477,7 +527,7 @@
 			"passed": 169,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 181,
+			"durationMs": 125,
 			"failures": []
 		},
 		{
@@ -487,7 +537,7 @@
 			"passed": 16,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 41,
+			"durationMs": 43,
 			"failures": []
 		},
 		{
@@ -497,7 +547,7 @@
 			"passed": 2,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 64,
+			"durationMs": 57,
 			"failures": []
 		},
 		{
@@ -507,7 +557,7 @@
 			"passed": 22,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 79,
+			"durationMs": 57,
 			"failures": []
 		},
 		{
@@ -517,7 +567,7 @@
 			"passed": 22,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 75,
+			"durationMs": 44,
 			"failures": []
 		},
 		{
@@ -527,7 +577,7 @@
 			"passed": 26,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 69,
+			"durationMs": 56,
 			"failures": []
 		},
 		{
@@ -537,7 +587,7 @@
 			"passed": 8,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 39,
+			"durationMs": 32,
 			"failures": []
 		},
 		{
@@ -547,7 +597,7 @@
 			"passed": 5,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 64,
+			"durationMs": 53,
 			"failures": []
 		},
 		{
@@ -557,7 +607,7 @@
 			"passed": 24,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 115,
+			"durationMs": 86,
 			"failures": []
 		},
 		{
@@ -567,7 +617,7 @@
 			"passed": 25,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 106,
+			"durationMs": 80,
 			"failures": []
 		},
 		{
@@ -587,7 +637,7 @@
 			"passed": 4,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 72,
+			"durationMs": 59,
 			"failures": []
 		},
 		{
@@ -597,7 +647,7 @@
 			"passed": 21,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 114,
+			"durationMs": 84,
 			"failures": []
 		},
 		{
@@ -607,7 +657,7 @@
 			"passed": 42,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 132,
+			"durationMs": 120,
 			"failures": []
 		},
 		{
@@ -617,7 +667,7 @@
 			"passed": 10,
 			"failed": 0,
 			"skipped": 0,
-			"durationMs": 23,
+			"durationMs": 18,
 			"failures": []
 		}
 	],
@@ -957,12 +1007,12 @@
 		},
 		{
 			"file": "src/lib/components/ui/ConfirmModal.svelte",
-			"lines": 0,
-			"lineCount": 22,
-			"coveredLines": 0,
-			"branches": 0,
-			"functions": 0,
-			"statements": 0
+			"lines": 100,
+			"lineCount": 37,
+			"coveredLines": 37,
+			"branches": 93.33,
+			"functions": 100,
+			"statements": 100
 		},
 		{
 			"file": "src/lib/components/ui/CreditNoticeBanner.svelte",
@@ -1119,12 +1169,12 @@
 		},
 		{
 			"file": "src/lib/components/ui/Toast.svelte",
-			"lines": 0,
-			"lineCount": 9,
-			"coveredLines": 0,
-			"branches": 0,
-			"functions": 0,
-			"statements": 0
+			"lines": 100,
+			"lineCount": 16,
+			"coveredLines": 16,
+			"branches": 50,
+			"functions": 100,
+			"statements": 100
 		},
 		{
 			"file": "src/lib/components/ui/TooltipHost.svelte",
@@ -1236,21 +1286,21 @@
 		},
 		{
 			"file": "src/lib/platform.ts",
-			"lines": 66.66,
+			"lines": 100,
 			"lineCount": 9,
-			"coveredLines": 6,
-			"branches": 33.33,
+			"coveredLines": 9,
+			"branches": 83.33,
 			"functions": 100,
-			"statements": 60
+			"statements": 90
 		},
 		{
 			"file": "src/lib/server/billing-health.ts",
-			"lines": 2.77,
+			"lines": 100,
 			"lineCount": 72,
-			"coveredLines": 2,
-			"branches": 0,
-			"functions": 0,
-			"statements": 2.12
+			"coveredLines": 72,
+			"branches": 89.53,
+			"functions": 100,
+			"statements": 100
 		},
 		{
 			"file": "src/lib/server/billing-notify.ts",
@@ -1461,12 +1511,12 @@
 		},
 		{
 			"file": "src/lib/server/support/match.ts",
-			"lines": 2.22,
+			"lines": 100,
 			"lineCount": 45,
-			"coveredLines": 1,
-			"branches": 0,
-			"functions": 0,
-			"statements": 1.4
+			"coveredLines": 45,
+			"branches": 78.94,
+			"functions": 100,
+			"statements": 97.18
 		},
 		{
 			"file": "src/lib/server/support/notify.ts",
@@ -1515,12 +1565,12 @@
 		},
 		{
 			"file": "src/lib/stores/cutJobStore.svelte.ts",
-			"lines": 0,
+			"lines": 100,
 			"lineCount": 27,
-			"coveredLines": 0,
-			"branches": 0,
-			"functions": 0,
-			"statements": 0
+			"coveredLines": 27,
+			"branches": 100,
+			"functions": 100,
+			"statements": 100
 		},
 		{
 			"file": "src/lib/stores/index.ts",
@@ -1533,84 +1583,84 @@
 		},
 		{
 			"file": "src/lib/stores/patternOptionsStore.svelte.ts",
-			"lines": 0,
+			"lines": 100,
 			"lineCount": 17,
-			"coveredLines": 0,
-			"branches": 0,
-			"functions": 0,
-			"statements": 0
+			"coveredLines": 17,
+			"branches": 72.72,
+			"functions": 88.88,
+			"statements": 95.23
 		},
 		{
 			"file": "src/lib/stores/patternStore.svelte.ts",
-			"lines": 0,
-			"lineCount": 164,
-			"coveredLines": 0,
+			"lines": 13.58,
+			"lineCount": 162,
+			"coveredLines": 22,
 			"branches": 0,
-			"functions": 0,
-			"statements": 0
+			"functions": 2.24,
+			"statements": 9.69
 		},
 		{
 			"file": "src/lib/stores/plansStore.svelte.ts",
-			"lines": 0,
+			"lines": 100,
 			"lineCount": 18,
-			"coveredLines": 0,
-			"branches": 0,
-			"functions": 0,
-			"statements": 0
+			"coveredLines": 18,
+			"branches": 90.9,
+			"functions": 100,
+			"statements": 95.23
 		},
 		{
 			"file": "src/lib/stores/platformStore.svelte.ts",
-			"lines": 0,
+			"lines": 100,
 			"lineCount": 16,
-			"coveredLines": 0,
-			"branches": 0,
-			"functions": 0,
-			"statements": 0
+			"coveredLines": 16,
+			"branches": 72.72,
+			"functions": 100,
+			"statements": 94.73
 		},
 		{
 			"file": "src/lib/stores/plotterHistoryStore.svelte.ts",
-			"lines": 0,
-			"lineCount": 60,
-			"coveredLines": 0,
-			"branches": 0,
-			"functions": 0,
-			"statements": 0
+			"lines": 38.98,
+			"lineCount": 59,
+			"coveredLines": 23,
+			"branches": 27.02,
+			"functions": 10.71,
+			"statements": 33.82
 		},
 		{
 			"file": "src/lib/stores/plotterStatusStore.svelte.ts",
-			"lines": 0,
+			"lines": 28.57,
 			"lineCount": 21,
-			"coveredLines": 0,
-			"branches": 0,
-			"functions": 0,
-			"statements": 0
+			"coveredLines": 6,
+			"branches": 10,
+			"functions": 16.66,
+			"statements": 30.43
 		},
 		{
 			"file": "src/lib/stores/stores.svelte.ts",
-			"lines": 0,
-			"lineCount": 299,
-			"coveredLines": 0,
-			"branches": 0,
-			"functions": 0,
-			"statements": 0
+			"lines": 34.79,
+			"lineCount": 296,
+			"coveredLines": 103,
+			"branches": 22.09,
+			"functions": 23.07,
+			"statements": 30.65
 		},
 		{
 			"file": "src/lib/stores/supportStore.svelte.ts",
-			"lines": 0,
+			"lines": 100,
 			"lineCount": 23,
-			"coveredLines": 0,
-			"branches": 0,
-			"functions": 0,
-			"statements": 0
+			"coveredLines": 23,
+			"branches": 78.57,
+			"functions": 100,
+			"statements": 100
 		},
 		{
 			"file": "src/lib/stores/tooltipStore.svelte.ts",
-			"lines": 0,
+			"lines": 94.44,
 			"lineCount": 18,
-			"coveredLines": 0,
-			"branches": 0,
-			"functions": 0,
-			"statements": 0
+			"coveredLines": 17,
+			"branches": 100,
+			"functions": 85.71,
+			"statements": 94.73
 		},
 		{
 			"file": "src/lib/support/lang.ts",
@@ -1695,12 +1745,12 @@
 		},
 		{
 			"file": "src/lib/utils/index.ts",
-			"lines": 45.31,
+			"lines": 46.87,
 			"lineCount": 64,
-			"coveredLines": 29,
-			"branches": 60,
-			"functions": 23.8,
-			"statements": 42.1
+			"coveredLines": 30,
+			"branches": 61.42,
+			"functions": 28.57,
+			"statements": 43.42
 		},
 		{
 			"file": "src/lib/utils/libraryRows.ts",
@@ -1731,12 +1781,12 @@
 		},
 		{
 			"file": "src/lib/utils/pathGeometry.ts",
-			"lines": 96.54,
+			"lines": 96.82,
 			"lineCount": 347,
-			"coveredLines": 335,
-			"branches": 84.64,
+			"coveredLines": 336,
+			"branches": 85.01,
 			"functions": 94.33,
-			"statements": 94.06
+			"statements": 94.24
 		},
 		{
 			"file": "src/lib/utils/pathStats.ts",
@@ -1767,30 +1817,30 @@
 		},
 		{
 			"file": "src/lib/utils/plotter-connection.ts",
-			"lines": 0,
+			"lines": 2.95,
 			"lineCount": 237,
-			"coveredLines": 0,
+			"coveredLines": 7,
 			"branches": 0,
-			"functions": 0,
-			"statements": 0
+			"functions": 4.25,
+			"statements": 2.55
 		},
 		{
 			"file": "src/lib/utils/plotter-detect.ts",
-			"lines": 17.89,
+			"lines": 34.73,
 			"lineCount": 95,
-			"coveredLines": 17,
-			"branches": 27.5,
-			"functions": 40.9,
-			"statements": 22.88
+			"coveredLines": 33,
+			"branches": 44.16,
+			"functions": 59.09,
+			"statements": 40.67
 		},
 		{
 			"file": "src/lib/utils/plotter-errors.ts",
-			"lines": 0,
+			"lines": 100,
 			"lineCount": 25,
-			"coveredLines": 0,
-			"branches": 0,
-			"functions": 0,
-			"statements": 0
+			"coveredLines": 25,
+			"branches": 97.5,
+			"functions": 100,
+			"statements": 100
 		},
 		{
 			"file": "src/lib/utils/plotter-history.ts",
