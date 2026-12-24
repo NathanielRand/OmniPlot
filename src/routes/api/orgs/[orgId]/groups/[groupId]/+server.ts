@@ -29,6 +29,14 @@ export const PATCH: RequestHandler = async ({ request, params }) => {
 	if (!groupSnap.exists) {
 		return new Response(JSON.stringify({ error: "Group not found" }), { status: 404 });
 	}
+	// A group whose role is above the caller's is out of reach — otherwise a
+	// manager could rescope or rename an owner-level group.
+	if (roleOutranks(groupSnap.data()!.role, callerRole)) {
+		return new Response(
+			JSON.stringify({ error: "Cannot change a group above your own role" }),
+			{ status: 403 },
+		);
+	}
 
 	const { name, role, shopIds } = (await request.json()) as {
 		name?: string;
@@ -90,6 +98,13 @@ export const DELETE: RequestHandler = async ({ request, params }) => {
 
 	const db = getAdminDb();
 	const groupRef = db.doc(`orgs/${orgId}/groups/${groupId}`);
+	const groupData = (await groupRef.get()).data();
+	if (groupData && roleOutranks(groupData.role, callerRole)) {
+		return new Response(
+			JSON.stringify({ error: "Cannot delete a group above your own role" }),
+			{ status: 403 },
+		);
+	}
 	const membersSnap = await groupRef.collection("groupMembers").get();
 	const memberUids = membersSnap.docs.map((m) => m.id);
 

@@ -131,3 +131,15 @@ export function billingBannerFor(
 	}
 	return null;
 }
+
+/**
+ * The ONE Stripe param that clears a scheduled cancellation on `sub`.
+ * A cancel can be `cancel_at_period_end` (in-app) or a fixed `cancel_at` (set in
+ * the Billing Portal). Stripe also reports `cancel_at` when `cancel_at_period_end`
+ * is true, and rejects an update that sets both — so send exactly one.
+ */
+export function clearCancelParams(sub: { cancel_at_period_end?: boolean | null; cancel_at?: number | null }): { cancel_at_period_end: false } | { cancel_at: '' } | Record<string, never> {
+	if (sub.cancel_at_period_end) return { cancel_at_period_end: false };
+	if (sub.cancel_at) return { cancel_at: '' };
+	return {};
+}

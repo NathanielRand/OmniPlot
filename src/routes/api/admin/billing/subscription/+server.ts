@@ -5,6 +5,7 @@ import { stripe, connectedAccount } from '$lib/server/stripe';
 import { getAdminDb, verifyIdToken } from '$lib/server/firebase-admin';
 import { FieldValue } from 'firebase-admin/firestore';
 import { tierFromSubscription } from '$lib/server/stripe-ledger';
+import { clearCancelParams } from '$lib/billing-notices';
 
 type Action = 'cancel_at_period_end' | 'cancel_now' | 'resume' | 'pause' | 'unpause';
 
@@ -82,11 +83,7 @@ export const POST: RequestHandler = async ({ request }) => {
 			// Stripe rejects setting both fields. A cancellation scheduled in the
 			// portal uses `cancel_at`, which `cancel_at_period_end:false` does not
 			// clear — send exactly the one that is set.
-			await stripe.subscriptions.update(
-				subId,
-				current.cancel_at_period_end ? { cancel_at_period_end: false } : { cancel_at: '' },
-				connectedAccount,
-			);
+			await stripe.subscriptions.update(subId, clearCancelParams(current), connectedAccount);
 			await getAdminDb().doc(`users/${uid}`).set(
 				{ subscription: { cancelAtPeriodEnd: false }, updatedAt: FieldValue.serverTimestamp() },
 				{ merge: true },
@@ -99,8 +96,9 @@ export const POST: RequestHandler = async ({ request }) => {
 		// no-op.
 		} else if (action === 'pause') {
 			await stripe.subscriptions.update(subId, { pause_collection: { behavior: 'void' } }, connectedAccount);
+			const pausedTier = (await getAdminDb().doc(`users/${uid}`).get()).data()?.tier;
 			await getAdminDb().doc(`users/${uid}`).set(
-				{ tier: 'free', subscription: { pausedCollection: true }, updatedAt: FieldValue.serverTimestamp() },
+				{ ...(pausedTier === 'admin' ? {} : { tier: 'free' }), subscription: { pausedCollection: true }, updatedAt: FieldValue.serverTimestamp() },
 				{ merge: true },
 			);
 

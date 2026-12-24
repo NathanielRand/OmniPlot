@@ -20,6 +20,13 @@ async function recomputeForShop(shopId: string, uid: string): Promise<void> {
 
 const VALID_ROLES: ShopRole[] = ["owner", "manager", "tech"];
 
+/** True if the target's CURRENT role is above the caller's — callers may not touch those. */
+async function outranksCaller(shopId: string, targetUid: string, callerRole: ShopRole): Promise<boolean> {
+	const snap = await getAdminDb().doc(`shops/${shopId}/members/${targetUid}`).get();
+	const targetRole = snap.data()?.role as ShopRole | undefined;
+	return !!targetRole && roleOutranks(targetRole, callerRole);
+}
+
 // PATCH /api/shops/[shopId]/members/[uid] — change a member's role. Caller
 // must be owner/manager, can't set a role above their own, and can't
 // demote the shop's sole owner (that would leave it ownerless).
@@ -41,6 +48,12 @@ export const PATCH: RequestHandler = async ({ request, params }) => {
 	if (roleOutranks(role, callerRole)) {
 		return new Response(
 			JSON.stringify({ error: "Cannot grant a role above your own" }),
+			{ status: 403 },
+		);
+	}
+	if (await outranksCaller(shopId, targetUid, callerRole)) {
+		return new Response(
+			JSON.stringify({ error: "Cannot change a member whose role is above your own" }),
 			{ status: 403 },
 		);
 	}
@@ -78,6 +91,12 @@ export const DELETE: RequestHandler = async ({ request, params }) => {
 		const callerRole = await getShopRole(shopId, callerUid);
 		if (!callerRole || !roleAtLeast(callerRole, "manager")) {
 			return new Response(JSON.stringify({ error: "Forbidden" }), { status: 403 });
+		}
+		if (await outranksCaller(shopId, targetUid, callerRole)) {
+			return new Response(
+				JSON.stringify({ error: "Cannot remove a member whose role is above your own" }),
+				{ status: 403 },
+			);
 		}
 	}
 

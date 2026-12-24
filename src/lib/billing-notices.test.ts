@@ -79,3 +79,18 @@ describe('billingBannerFor', () => {
 		expect(billingBannerFor({ ...base, status: 'canceled', cancelAtPeriodEnd: true })?.kind).toBe('ended');
 	});
 });
+
+import { clearCancelParams } from './billing-notices';
+
+describe('clearCancelParams', () => {
+	it('sends only cancel_at_period_end when that is what is set (even if cancel_at is also reported)', () => {
+		expect(clearCancelParams({ cancel_at_period_end: true, cancel_at: 1800000000 })).toEqual({ cancel_at_period_end: false });
+	});
+	it('clears a portal-style fixed cancel_at', () => {
+		expect(clearCancelParams({ cancel_at_period_end: false, cancel_at: 1800000000 })).toEqual({ cancel_at: '' });
+	});
+	it('sends nothing when no cancellation is scheduled', () => {
+		expect(clearCancelParams({ cancel_at_period_end: false, cancel_at: null })).toEqual({});
+		expect(clearCancelParams({})).toEqual({});
+	});
+});

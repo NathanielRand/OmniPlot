@@ -65,6 +65,16 @@ export const DELETE: RequestHandler = async ({ request, params }) => {
 	}
 
 	const db = getAdminDb();
+	if (!isSelf) {
+		const callerRole = (await getOrgRole(orgId, callerUid))!;
+		const groupData = (await db.doc(`orgs/${orgId}/groups/${groupId}`).get()).data();
+		if (groupData && roleOutranks(groupData.role, callerRole)) {
+			return new Response(
+				JSON.stringify({ error: "Cannot remove a member from a group above your own role" }),
+				{ status: 403 },
+			);
+		}
+	}
 	await db.doc(`orgs/${orgId}/groups/${groupId}/groupMembers/${targetUid}`).delete();
 	await recomputeOrgMember(orgId, targetUid);
 

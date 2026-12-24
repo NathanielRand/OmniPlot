@@ -839,6 +839,7 @@ export const ADMIN_NAV = [
 	{ label: "Emails",    href: "/admin/emails",      icon: "mail" },
 	{ label: "Revenue",   href: "/admin/revenue",     icon: "dollar" },
 	{ label: "Billing",   href: "/admin/billing",     icon: "receipt" },
+	{ label: "Tests",     href: "/admin/tests",       icon: "flask" },
 	{ label: "Settings",  href: "/admin/settings",    icon: "settings" },
 ] as const;
 

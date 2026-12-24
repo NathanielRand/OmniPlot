@@ -332,11 +332,12 @@ export async function sendUpgradeEmail(
 	currency: string,
 	periodEnd: Date,
 ): Promise<void> {
+	const label   = escapeHtml(tierLabel);
 	const content = `
-${heading(`You're on ${tierLabel}.`)}
+${heading(`You're on ${label}.`)}
 ${subtext('Your upgrade is active and you now have full access.')}
 ${infoBox([
-	['Plan',          tierLabel],
+	['Plan',          label],
 	['Billing',       fmtAmount(amount, currency)],
 	['Next renewal',  fmtDate(periodEnd)],
 ])}
@@ -350,7 +351,7 @@ ${cta('Go to Studio', `${APP_URL}/studio`)}
 	await sendEmail(
 		to,
 		`You're on ${tierLabel} — let's get cutting`,
-		base(`Your ${tierLabel} plan is now active.`, content),
+		base(`Your ${label} plan is now active.`, content),
 	);
 }
 
@@ -366,11 +367,12 @@ export async function sendReceiptEmail(
 	periodEnd: Date,
 ): Promise<void> {
 	const formatted = fmtAmount(amount, currency);
+	const plan      = escapeHtml(planName);
 	const content   = `
 ${heading('Payment confirmed')}
-${subtext(`${formatted} has been charged for your ${planName} plan.`)}
+${subtext(`${formatted} has been charged for your ${plan} plan.`)}
 ${infoBox([
-	['Plan',        planName],
+	['Plan',        plan],
 	['Amount',      formatted],
 	['Date',        fmtDate(new Date())],
 	['Period end',  fmtDate(periodEnd)],

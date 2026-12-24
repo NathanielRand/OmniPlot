@@ -1,0 +1,3146 @@
+{
+	"generatedAt": "2026-12-24T03:37:56.338Z",
+	"commit": "a750d36",
+	"branch": "dev",
+	"durationMs": 35231,
+	"success": true,
+	"totals": {
+		"files": 60,
+		"tests": 1092,
+		"passed": 1092,
+		"failed": 0,
+		"skipped": 0
+	},
+	"coverage": {
+		"lines": 24.84,
+		"statements": 24.31,
+		"branches": 20.27,
+		"functions": 22.4,
+		"lineCount": 19790,
+		"coveredLines": 4916
+	},
+	"files": [
+		{
+			"file": "src/lib/admin/layerPlan.integration.test.ts",
+			"status": "passed",
+			"tests": 12,
+			"passed": 12,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 23,
+			"failures": []
+		},
+		{
+			"file": "src/lib/admin/layerPlan.test.ts",
+			"status": "passed",
+			"tests": 18,
+			"passed": 18,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 29,
+			"failures": []
+		},
+		{
+			"file": "src/lib/admin/patternForms.test.ts",
+			"status": "passed",
+			"tests": 3,
+			"passed": 3,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 7,
+			"failures": []
+		},
+		{
+			"file": "src/lib/admin/test-report.test.ts",
+			"status": "passed",
+			"tests": 13,
+			"passed": 13,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 12,
+			"failures": []
+		},
+		{
+			"file": "src/lib/admin/vehiclePlan.test.ts",
+			"status": "passed",
+			"tests": 3,
+			"passed": 3,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 13,
+			"failures": []
+		},
+		{
+			"file": "src/lib/billing-notices.test.ts",
+			"status": "passed",
+			"tests": 17,
+			"passed": 17,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 13,
+			"failures": []
+		},
+		{
+			"file": "src/lib/components/ui/ui-basics.test.ts",
+			"status": "passed",
+			"tests": 15,
+			"passed": 15,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 928,
+			"failures": []
+		},
+		{
+			"file": "src/lib/cuts.test.ts",
+			"status": "passed",
+			"tests": 7,
+			"passed": 7,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 11,
+			"failures": []
+		},
+		{
+			"file": "src/lib/patternOptions.test.ts",
+			"status": "passed",
+			"tests": 19,
+			"passed": 19,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 34,
+			"failures": []
+		},
+		{
+			"file": "src/lib/plans.test.ts",
+			"status": "passed",
+			"tests": 4,
+			"passed": 4,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 12,
+			"failures": []
+		},
+		{
+			"file": "src/lib/server/billing-notify.test.ts",
+			"status": "passed",
+			"tests": 9,
+			"passed": 9,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 14,
+			"failures": []
+		},
+		{
+			"file": "src/lib/server/billing-repair.test.ts",
+			"status": "passed",
+			"tests": 13,
+			"passed": 13,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 21,
+			"failures": []
+		},
+		{
+			"file": "src/lib/server/cached-settings.test.ts",
+			"status": "passed",
+			"tests": 4,
+			"passed": 4,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 15,
+			"failures": []
+		},
+		{
+			"file": "src/lib/server/credits.test.ts",
+			"status": "passed",
+			"tests": 22,
+			"passed": 22,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 77,
+			"failures": []
+		},
+		{
+			"file": "src/lib/server/cut-stats.test.ts",
+			"status": "passed",
+			"tests": 11,
+			"passed": 11,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 31,
+			"failures": []
+		},
+		{
+			"file": "src/lib/server/cuts.test.ts",
+			"status": "passed",
+			"tests": 16,
+			"passed": 16,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 44,
+			"failures": []
+		},
+		{
+			"file": "src/lib/server/email.test.ts",
+			"status": "passed",
+			"tests": 31,
+			"passed": 31,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 1311,
+			"failures": []
+		},
+		{
+			"file": "src/lib/server/log-error.test.ts",
+			"status": "passed",
+			"tests": 7,
+			"passed": 7,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 29,
+			"failures": []
+		},
+		{
+			"file": "src/lib/server/pdf-vector.test.ts",
+			"status": "passed",
+			"tests": 14,
+			"passed": 14,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 4284,
+			"failures": []
+		},
+		{
+			"file": "src/lib/server/rate-limit.test.ts",
+			"status": "passed",
+			"tests": 5,
+			"passed": 5,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 67,
+			"failures": []
+		},
+		{
+			"file": "src/lib/server/recompute-org-member.test.ts",
+			"status": "passed",
+			"tests": 7,
+			"passed": 7,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 14,
+			"failures": []
+		},
+		{
+			"file": "src/lib/server/shop-auth.test.ts",
+			"status": "passed",
+			"tests": 10,
+			"passed": 10,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 68,
+			"failures": []
+		},
+		{
+			"file": "src/lib/server/stripe-customer.test.ts",
+			"status": "passed",
+			"tests": 6,
+			"passed": 6,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 14,
+			"failures": []
+		},
+		{
+			"file": "src/lib/server/stripe-ledger.test.ts",
+			"status": "passed",
+			"tests": 27,
+			"passed": 27,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 28,
+			"failures": []
+		},
+		{
+			"file": "src/lib/server/support/intake.test.ts",
+			"status": "passed",
+			"tests": 15,
+			"passed": 15,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 25,
+			"failures": []
+		},
+		{
+			"file": "src/lib/support/lang.test.ts",
+			"status": "passed",
+			"tests": 7,
+			"passed": 7,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 13,
+			"failures": []
+		},
+		{
+			"file": "src/lib/support/phone.test.ts",
+			"status": "passed",
+			"tests": 10,
+			"passed": 10,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 21,
+			"failures": []
+		},
+		{
+			"file": "src/lib/utils/bezier-smooth.test.ts",
+			"status": "passed",
+			"tests": 3,
+			"passed": 3,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 111,
+			"failures": []
+		},
+		{
+			"file": "src/lib/utils/canCut.test.ts",
+			"status": "passed",
+			"tests": 7,
+			"passed": 7,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 9,
+			"failures": []
+		},
+		{
+			"file": "src/lib/utils/demand.test.ts",
+			"status": "passed",
+			"tests": 10,
+			"passed": 10,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 15,
+			"failures": []
+		},
+		{
+			"file": "src/lib/utils/formatMeasure.test.ts",
+			"status": "passed",
+			"tests": 2,
+			"passed": 2,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 4,
+			"failures": []
+		},
+		{
+			"file": "src/lib/utils/hpgl.test.ts",
+			"status": "passed",
+			"tests": 31,
+			"passed": 31,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 27,
+			"failures": []
+		},
+		{
+			"file": "src/lib/utils/libraryRows.test.ts",
+			"status": "passed",
+			"tests": 14,
+			"passed": 14,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 37,
+			"failures": []
+		},
+		{
+			"file": "src/lib/utils/nesting-rotation.test.ts",
+			"status": "passed",
+			"tests": 3,
+			"passed": 3,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 1376,
+			"failures": []
+		},
+		{
+			"file": "src/lib/utils/nesting.test.ts",
+			"status": "passed",
+			"tests": 36,
+			"passed": 36,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 17593,
+			"failures": []
+		},
+		{
+			"file": "src/lib/utils/orientationTest.test.ts",
+			"status": "passed",
+			"tests": 5,
+			"passed": 5,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 14,
+			"failures": []
+		},
+		{
+			"file": "src/lib/utils/pathGeometry.test.ts",
+			"status": "passed",
+			"tests": 28,
+			"passed": 28,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 115,
+			"failures": []
+		},
+		{
+			"file": "src/lib/utils/pattern-fidelity.test.ts",
+			"status": "passed",
+			"tests": 50,
+			"passed": 50,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 43,
+			"failures": []
+		},
+		{
+			"file": "src/lib/utils/patternType.test.ts",
+			"status": "passed",
+			"tests": 4,
+			"passed": 4,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 5,
+			"failures": []
+		},
+		{
+			"file": "src/lib/utils/plotter-detect.test.ts",
+			"status": "passed",
+			"tests": 5,
+			"passed": 5,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 8,
+			"failures": []
+		},
+		{
+			"file": "src/lib/utils/plotter-history.test.ts",
+			"status": "passed",
+			"tests": 22,
+			"passed": 22,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 31,
+			"failures": []
+		},
+		{
+			"file": "src/lib/utils/polygon.test.ts",
+			"status": "passed",
+			"tests": 38,
+			"passed": 38,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 27,
+			"failures": []
+		},
+		{
+			"file": "src/lib/utils/publishPlan.test.ts",
+			"status": "passed",
+			"tests": 17,
+			"passed": 17,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 38,
+			"failures": []
+		},
+		{
+			"file": "src/lib/utils/trace.test.ts",
+			"status": "passed",
+			"tests": 63,
+			"passed": 63,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 498,
+			"failures": []
+		},
+		{
+			"file": "src/lib/utils/vehicleCatalog.test.ts",
+			"status": "passed",
+			"tests": 21,
+			"passed": 21,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 42,
+			"failures": []
+		},
+		{
+			"file": "src/routes/api/admin/admin-auth.test.ts",
+			"status": "passed",
+			"tests": 169,
+			"passed": 169,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 181,
+			"failures": []
+		},
+		{
+			"file": "src/routes/api/admin/billing/subscription/subscription.test.ts",
+			"status": "passed",
+			"tests": 16,
+			"passed": 16,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 41,
+			"failures": []
+		},
+		{
+			"file": "src/routes/api/admin/tests/tests.test.ts",
+			"status": "passed",
+			"tests": 2,
+			"passed": 2,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 64,
+			"failures": []
+		},
+		{
+			"file": "src/routes/api/billing/billing-routes.test.ts",
+			"status": "passed",
+			"tests": 22,
+			"passed": 22,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 79,
+			"failures": []
+		},
+		{
+			"file": "src/routes/api/billing/cancel/cancel.test.ts",
+			"status": "passed",
+			"tests": 22,
+			"passed": 22,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 75,
+			"failures": []
+		},
+		{
+			"file": "src/routes/api/billing/checkout/checkout.test.ts",
+			"status": "passed",
+			"tests": 26,
+			"passed": 26,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 69,
+			"failures": []
+		},
+		{
+			"file": "src/routes/api/billing/pause/pause.test.ts",
+			"status": "passed",
+			"tests": 8,
+			"passed": 8,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 39,
+			"failures": []
+		},
+		{
+			"file": "src/routes/api/cron/cron.test.ts",
+			"status": "passed",
+			"tests": 5,
+			"passed": 5,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 64,
+			"failures": []
+		},
+		{
+			"file": "src/routes/api/orgs/orgs.test.ts",
+			"status": "passed",
+			"tests": 24,
+			"passed": 24,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 115,
+			"failures": []
+		},
+		{
+			"file": "src/routes/api/shops/shops.test.ts",
+			"status": "passed",
+			"tests": 25,
+			"passed": 25,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 106,
+			"failures": []
+		},
+		{
+			"file": "src/routes/api/user/delete-account/delete-account.test.ts",
+			"status": "passed",
+			"tests": 12,
+			"passed": 12,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 35,
+			"failures": []
+		},
+		{
+			"file": "src/routes/api/user/notification-prefs/notification-prefs.test.ts",
+			"status": "passed",
+			"tests": 4,
+			"passed": 4,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 72,
+			"failures": []
+		},
+		{
+			"file": "src/routes/api/user/user-routes.test.ts",
+			"status": "passed",
+			"tests": 21,
+			"passed": 21,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 114,
+			"failures": []
+		},
+		{
+			"file": "src/routes/webhook/stripe/webhook.test.ts",
+			"status": "passed",
+			"tests": 42,
+			"passed": 42,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 132,
+			"failures": []
+		},
+		{
+			"file": "src/test/firestore-fake.test.ts",
+			"status": "passed",
+			"tests": 10,
+			"passed": 10,
+			"failed": 0,
+			"skipped": 0,
+			"durationMs": 23,
+			"failures": []
+		}
+	],
+	"coverageFiles": [
+		{
+			"file": "src/hooks.server.ts",
+			"lines": 0,
+			"lineCount": 3,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/actions/fitPattern.ts",
+			"lines": 0,
+			"lineCount": 30,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/actions/tooltip.ts",
+			"lines": 0,
+			"lineCount": 52,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/admin/adminPatterns.svelte.ts",
+			"lines": 0,
+			"lineCount": 352,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/admin/layerPlan.ts",
+			"lines": 99.3,
+			"lineCount": 143,
+			"coveredLines": 142,
+			"branches": 84.95,
+			"functions": 100,
+			"statements": 94.11
+		},
+		{
+			"file": "src/lib/admin/patternForms.ts",
+			"lines": 39.47,
+			"lineCount": 38,
+			"coveredLines": 15,
+			"branches": 12,
+			"functions": 15,
+			"statements": 33.92
+		},
+		{
+			"file": "src/lib/admin/test-report.ts",
+			"lines": 100,
+			"lineCount": 27,
+			"coveredLines": 27,
+			"branches": 96.77,
+			"functions": 91.66,
+			"statements": 97.14
+		},
+		{
+			"file": "src/lib/admin/vehicleMedia.ts",
+			"lines": 0,
+			"lineCount": 36,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/admin/vehiclePlan.ts",
+			"lines": 100,
+			"lineCount": 36,
+			"coveredLines": 36,
+			"branches": 82.85,
+			"functions": 90,
+			"statements": 92.45
+		},
+		{
+			"file": "src/lib/billing-notices.ts",
+			"lines": 100,
+			"lineCount": 34,
+			"coveredLines": 34,
+			"branches": 98.48,
+			"functions": 100,
+			"statements": 97.77
+		},
+		{
+			"file": "src/lib/components/admin/AccountBillingTools.svelte",
+			"lines": 0,
+			"lineCount": 98,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/admin/AdminPatternInspector.svelte",
+			"lines": 0,
+			"lineCount": 69,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/admin/AdminUserLibrary.svelte",
+			"lines": 0,
+			"lineCount": 60,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/admin/patterns/CatalogManager.svelte",
+			"lines": 0,
+			"lineCount": 413,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/admin/patterns/MediaCoverage.svelte",
+			"lines": 0,
+			"lineCount": 48,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/admin/patterns/MediaSlot.svelte",
+			"lines": 0,
+			"lineCount": 65,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/admin/patterns/OptionsManager.svelte",
+			"lines": 0,
+			"lineCount": 155,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/admin/patterns/RequestsBoard.svelte",
+			"lines": 0,
+			"lineCount": 79,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/admin/patterns/ReviewQueue.svelte",
+			"lines": 0,
+			"lineCount": 104,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/admin/patterns/SubjectMedia.svelte",
+			"lines": 0,
+			"lineCount": 26,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/layout/AppShell.svelte",
+			"lines": 0,
+			"lineCount": 61,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/layout/MarketingLayout.svelte",
+			"lines": 0,
+			"lineCount": 53,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/layout/PlotterStatusBadge.svelte",
+			"lines": 0,
+			"lineCount": 16,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/library/ComingSoon.svelte",
+			"lines": 0,
+			"lineCount": 70,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/library/VehicleHero.svelte",
+			"lines": 0,
+			"lineCount": 13,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/library/VehicleTile.svelte",
+			"lines": 0,
+			"lineCount": 18,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/library/VehicleTreeFilter.svelte",
+			"lines": 0,
+			"lineCount": 28,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/library/VoteSummary.svelte",
+			"lines": 0,
+			"lineCount": 7,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/library/YearRange.svelte",
+			"lines": 0,
+			"lineCount": 24,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/marketing/SolutionPage.svelte",
+			"lines": 0,
+			"lineCount": 19,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/support/RequesterTicket.svelte",
+			"lines": 0,
+			"lineCount": 45,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/support/TicketThread.svelte",
+			"lines": 0,
+			"lineCount": 19,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/ui/AddCardModal.svelte",
+			"lines": 0,
+			"lineCount": 49,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/ui/Badge.svelte",
+			"lines": 100,
+			"lineCount": 6,
+			"coveredLines": 6,
+			"branches": 62.5,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/lib/components/ui/BillingStatusBanner.svelte",
+			"lines": 97.14,
+			"lineCount": 35,
+			"coveredLines": 34,
+			"branches": 84.21,
+			"functions": 92.85,
+			"statements": 95.16
+		},
+		{
+			"file": "src/lib/components/ui/Button.svelte",
+			"lines": 92.85,
+			"lineCount": 14,
+			"coveredLines": 13,
+			"branches": 61.11,
+			"functions": 100,
+			"statements": 85.71
+		},
+		{
+			"file": "src/lib/components/ui/ChangelogModal.svelte",
+			"lines": 0,
+			"lineCount": 16,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/ui/ConfirmModal.svelte",
+			"lines": 0,
+			"lineCount": 22,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/ui/CreditNoticeBanner.svelte",
+			"lines": 0,
+			"lineCount": 10,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/ui/EarlyAccessBadge.svelte",
+			"lines": 100,
+			"lineCount": 0,
+			"coveredLines": 0,
+			"branches": 100,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/lib/components/ui/EarlyAccessModal.svelte",
+			"lines": 0,
+			"lineCount": 10,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/ui/GuidedTour.svelte",
+			"lines": 0,
+			"lineCount": 52,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/ui/InfoTip.svelte",
+			"lines": 0,
+			"lineCount": 2,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/ui/Logo.svelte",
+			"lines": 0,
+			"lineCount": 4,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/ui/MaintenanceBanner.svelte",
+			"lines": 0,
+			"lineCount": 5,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/ui/PatternPreview.svelte",
+			"lines": 0,
+			"lineCount": 7,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/ui/PhoneInput.svelte",
+			"lines": 0,
+			"lineCount": 32,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/ui/PlotterDiagPanel.svelte",
+			"lines": 0,
+			"lineCount": 11,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/ui/PricingModal.svelte",
+			"lines": 0,
+			"lineCount": 50,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/ui/PromoBanner.svelte",
+			"lines": 0,
+			"lineCount": 34,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/ui/ReportModal.svelte",
+			"lines": 0,
+			"lineCount": 34,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/ui/Spinner.svelte",
+			"lines": 100,
+			"lineCount": 2,
+			"coveredLines": 2,
+			"branches": 50,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/lib/components/ui/SvgPathInput.svelte",
+			"lines": 0,
+			"lineCount": 728,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/ui/TagInput.svelte",
+			"lines": 0,
+			"lineCount": 70,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/ui/ThemeToggle.svelte",
+			"lines": 0,
+			"lineCount": 3,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/ui/Toast.svelte",
+			"lines": 0,
+			"lineCount": 9,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/ui/TooltipHost.svelte",
+			"lines": 0,
+			"lineCount": 39,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/ui/UpdateBanner.svelte",
+			"lines": 0,
+			"lineCount": 7,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/components/ui/VehicleCombobox.svelte",
+			"lines": 0,
+			"lineCount": 72,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/config/index.ts",
+			"lines": 100,
+			"lineCount": 23,
+			"coveredLines": 23,
+			"branches": 50,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/lib/cuts.ts",
+			"lines": 100,
+			"lineCount": 11,
+			"coveredLines": 11,
+			"branches": 88.88,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/lib/firebase/auth.ts",
+			"lines": 0,
+			"lineCount": 134,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/firebase/client.ts",
+			"lines": 0,
+			"lineCount": 14,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/firebase/cuts.ts",
+			"lines": 0,
+			"lineCount": 13,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/firebase/firestore.ts",
+			"lines": 0,
+			"lineCount": 321,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/index.ts",
+			"lines": 100,
+			"lineCount": 0,
+			"coveredLines": 0,
+			"branches": 100,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/lib/patternOptions.ts",
+			"lines": 96.92,
+			"lineCount": 130,
+			"coveredLines": 126,
+			"branches": 85.86,
+			"functions": 91.48,
+			"statements": 92.26
+		},
+		{
+			"file": "src/lib/plans.ts",
+			"lines": 100,
+			"lineCount": 35,
+			"coveredLines": 35,
+			"branches": 82.05,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/lib/platform.ts",
+			"lines": 66.66,
+			"lineCount": 9,
+			"coveredLines": 6,
+			"branches": 33.33,
+			"functions": 100,
+			"statements": 60
+		},
+		{
+			"file": "src/lib/server/billing-health.ts",
+			"lines": 2.77,
+			"lineCount": 72,
+			"coveredLines": 2,
+			"branches": 0,
+			"functions": 0,
+			"statements": 2.12
+		},
+		{
+			"file": "src/lib/server/billing-notify.ts",
+			"lines": 67.18,
+			"lineCount": 64,
+			"coveredLines": 43,
+			"branches": 52.5,
+			"functions": 62.5,
+			"statements": 64.55
+		},
+		{
+			"file": "src/lib/server/billing-repair.ts",
+			"lines": 100,
+			"lineCount": 44,
+			"coveredLines": 44,
+			"branches": 97.61,
+			"functions": 100,
+			"statements": 98.03
+		},
+		{
+			"file": "src/lib/server/credits.ts",
+			"lines": 100,
+			"lineCount": 99,
+			"coveredLines": 99,
+			"branches": 84.16,
+			"functions": 100,
+			"statements": 97.5
+		},
+		{
+			"file": "src/lib/server/cut-stats.ts",
+			"lines": 100,
+			"lineCount": 54,
+			"coveredLines": 54,
+			"branches": 89.24,
+			"functions": 100,
+			"statements": 98.61
+		},
+		{
+			"file": "src/lib/server/cuts.ts",
+			"lines": 97.61,
+			"lineCount": 84,
+			"coveredLines": 82,
+			"branches": 86.79,
+			"functions": 100,
+			"statements": 97.05
+		},
+		{
+			"file": "src/lib/server/demand.ts",
+			"lines": 5.17,
+			"lineCount": 116,
+			"coveredLines": 6,
+			"branches": 0,
+			"functions": 0,
+			"statements": 3.92
+		},
+		{
+			"file": "src/lib/server/email.ts",
+			"lines": 100,
+			"lineCount": 109,
+			"coveredLines": 109,
+			"branches": 83.52,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/lib/server/firebase-admin.ts",
+			"lines": 0,
+			"lineCount": 11,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/server/log-error.ts",
+			"lines": 100,
+			"lineCount": 25,
+			"coveredLines": 25,
+			"branches": 95.65,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/lib/server/org-auth.ts",
+			"lines": 100,
+			"lineCount": 3,
+			"coveredLines": 3,
+			"branches": 100,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/lib/server/pdf-vector.ts",
+			"lines": 92.59,
+			"lineCount": 54,
+			"coveredLines": 50,
+			"branches": 62.5,
+			"functions": 100,
+			"statements": 80.24
+		},
+		{
+			"file": "src/lib/server/pdf.ts",
+			"lines": 12.5,
+			"lineCount": 24,
+			"coveredLines": 3,
+			"branches": 11.11,
+			"functions": 0,
+			"statements": 10.71
+		},
+		{
+			"file": "src/lib/server/plans.ts",
+			"lines": 100,
+			"lineCount": 8,
+			"coveredLines": 8,
+			"branches": 100,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/lib/server/platform.ts",
+			"lines": 100,
+			"lineCount": 8,
+			"coveredLines": 8,
+			"branches": 100,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/lib/server/rate-limit.ts",
+			"lines": 100,
+			"lineCount": 16,
+			"coveredLines": 16,
+			"branches": 83.33,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/lib/server/recompute-org-member.ts",
+			"lines": 100,
+			"lineCount": 35,
+			"coveredLines": 35,
+			"branches": 93.75,
+			"functions": 66.66,
+			"statements": 100
+		},
+		{
+			"file": "src/lib/server/shop-auth.ts",
+			"lines": 100,
+			"lineCount": 15,
+			"coveredLines": 15,
+			"branches": 100,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/lib/server/staff.ts",
+			"lines": 100,
+			"lineCount": 1,
+			"coveredLines": 1,
+			"branches": 100,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/lib/server/stripe-customer.ts",
+			"lines": 100,
+			"lineCount": 14,
+			"coveredLines": 14,
+			"branches": 89.47,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/lib/server/stripe-ledger.ts",
+			"lines": 98.78,
+			"lineCount": 82,
+			"coveredLines": 81,
+			"branches": 91.61,
+			"functions": 100,
+			"statements": 99.02
+		},
+		{
+			"file": "src/lib/server/stripe.ts",
+			"lines": 0,
+			"lineCount": 8,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/server/support/admin-auth.ts",
+			"lines": 80,
+			"lineCount": 5,
+			"coveredLines": 4,
+			"branches": 50,
+			"functions": 100,
+			"statements": 85.71
+		},
+		{
+			"file": "src/lib/server/support/intake.ts",
+			"lines": 100,
+			"lineCount": 24,
+			"coveredLines": 24,
+			"branches": 86.36,
+			"functions": 100,
+			"statements": 96.66
+		},
+		{
+			"file": "src/lib/server/support/match.ts",
+			"lines": 2.22,
+			"lineCount": 45,
+			"coveredLines": 1,
+			"branches": 0,
+			"functions": 0,
+			"statements": 1.4
+		},
+		{
+			"file": "src/lib/server/support/notify.ts",
+			"lines": 5.26,
+			"lineCount": 19,
+			"coveredLines": 1,
+			"branches": 0,
+			"functions": 0,
+			"statements": 3.57
+		},
+		{
+			"file": "src/lib/server/support/requester.ts",
+			"lines": 0,
+			"lineCount": 17,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/server/support/store.ts",
+			"lines": 1.79,
+			"lineCount": 167,
+			"coveredLines": 3,
+			"branches": 0,
+			"functions": 0,
+			"statements": 1.44
+		},
+		{
+			"file": "src/lib/server/user-patterns.ts",
+			"lines": 12,
+			"lineCount": 50,
+			"coveredLines": 6,
+			"branches": 2.75,
+			"functions": 9.09,
+			"statements": 12.9
+		},
+		{
+			"file": "src/lib/server/vectorize.ts",
+			"lines": 0,
+			"lineCount": 264,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/stores/cutJobStore.svelte.ts",
+			"lines": 0,
+			"lineCount": 27,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/stores/index.ts",
+			"lines": 100,
+			"lineCount": 0,
+			"coveredLines": 0,
+			"branches": 100,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/lib/stores/patternOptionsStore.svelte.ts",
+			"lines": 0,
+			"lineCount": 17,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/stores/patternStore.svelte.ts",
+			"lines": 0,
+			"lineCount": 164,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/stores/plansStore.svelte.ts",
+			"lines": 0,
+			"lineCount": 18,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/stores/platformStore.svelte.ts",
+			"lines": 0,
+			"lineCount": 16,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/stores/plotterHistoryStore.svelte.ts",
+			"lines": 0,
+			"lineCount": 60,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/stores/plotterStatusStore.svelte.ts",
+			"lines": 0,
+			"lineCount": 21,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/stores/stores.svelte.ts",
+			"lines": 0,
+			"lineCount": 299,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/stores/supportStore.svelte.ts",
+			"lines": 0,
+			"lineCount": 23,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/stores/tooltipStore.svelte.ts",
+			"lines": 0,
+			"lineCount": 18,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/support/lang.ts",
+			"lines": 92.3,
+			"lineCount": 39,
+			"coveredLines": 36,
+			"branches": 80.64,
+			"functions": 100,
+			"statements": 92.3
+		},
+		{
+			"file": "src/lib/support/phone.ts",
+			"lines": 100,
+			"lineCount": 34,
+			"coveredLines": 34,
+			"branches": 93.61,
+			"functions": 100,
+			"statements": 95.91
+		},
+		{
+			"file": "src/lib/support/responses.ts",
+			"lines": 40,
+			"lineCount": 25,
+			"coveredLines": 10,
+			"branches": 85.71,
+			"functions": 34.78,
+			"statements": 46.42
+		},
+		{
+			"file": "src/lib/support/tickets.ts",
+			"lines": 37.93,
+			"lineCount": 29,
+			"coveredLines": 11,
+			"branches": 21.05,
+			"functions": 37.5,
+			"statements": 34.28
+		},
+		{
+			"file": "src/lib/support/translator.ts",
+			"lines": 0,
+			"lineCount": 31,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/types/index.ts",
+			"lines": 100,
+			"lineCount": 0,
+			"coveredLines": 0,
+			"branches": 100,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/lib/utils/bezier-smooth.ts",
+			"lines": 69.15,
+			"lineCount": 308,
+			"coveredLines": 213,
+			"branches": 59.87,
+			"functions": 97.22,
+			"statements": 67.63
+		},
+		{
+			"file": "src/lib/utils/demand.ts",
+			"lines": 97.82,
+			"lineCount": 46,
+			"coveredLines": 45,
+			"branches": 78.49,
+			"functions": 94.11,
+			"statements": 90.47
+		},
+		{
+			"file": "src/lib/utils/hpgl.ts",
+			"lines": 78,
+			"lineCount": 150,
+			"coveredLines": 117,
+			"branches": 69.44,
+			"functions": 83.33,
+			"statements": 78.82
+		},
+		{
+			"file": "src/lib/utils/index.ts",
+			"lines": 45.31,
+			"lineCount": 64,
+			"coveredLines": 29,
+			"branches": 60,
+			"functions": 23.8,
+			"statements": 42.1
+		},
+		{
+			"file": "src/lib/utils/libraryRows.ts",
+			"lines": 100,
+			"lineCount": 73,
+			"coveredLines": 73,
+			"branches": 83.95,
+			"functions": 100,
+			"statements": 98.88
+		},
+		{
+			"file": "src/lib/utils/nesting.ts",
+			"lines": 83.16,
+			"lineCount": 493,
+			"coveredLines": 410,
+			"branches": 74.48,
+			"functions": 85.58,
+			"statements": 80.31
+		},
+		{
+			"file": "src/lib/utils/orientationTest.ts",
+			"lines": 100,
+			"lineCount": 14,
+			"coveredLines": 14,
+			"branches": 100,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/lib/utils/pathGeometry.ts",
+			"lines": 96.54,
+			"lineCount": 347,
+			"coveredLines": 335,
+			"branches": 84.64,
+			"functions": 94.33,
+			"statements": 94.06
+		},
+		{
+			"file": "src/lib/utils/pathStats.ts",
+			"lines": 0,
+			"lineCount": 3,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/utils/patternSize.ts",
+			"lines": 0,
+			"lineCount": 16,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/utils/patternType.ts",
+			"lines": 100,
+			"lineCount": 5,
+			"coveredLines": 5,
+			"branches": 100,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/lib/utils/plotter-connection.ts",
+			"lines": 0,
+			"lineCount": 237,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/utils/plotter-detect.ts",
+			"lines": 17.89,
+			"lineCount": 95,
+			"coveredLines": 17,
+			"branches": 27.5,
+			"functions": 40.9,
+			"statements": 22.88
+		},
+		{
+			"file": "src/lib/utils/plotter-errors.ts",
+			"lines": 0,
+			"lineCount": 25,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/lib/utils/plotter-history.ts",
+			"lines": 91.37,
+			"lineCount": 116,
+			"coveredLines": 106,
+			"branches": 82.43,
+			"functions": 85.36,
+			"statements": 86.66
+		},
+		{
+			"file": "src/lib/utils/polygon.ts",
+			"lines": 95.23,
+			"lineCount": 210,
+			"coveredLines": 200,
+			"branches": 80.67,
+			"functions": 100,
+			"statements": 90.45
+		},
+		{
+			"file": "src/lib/utils/publishPlan.ts",
+			"lines": 100,
+			"lineCount": 78,
+			"coveredLines": 78,
+			"branches": 80.58,
+			"functions": 100,
+			"statements": 97.22
+		},
+		{
+			"file": "src/lib/utils/trace.ts",
+			"lines": 92.61,
+			"lineCount": 501,
+			"coveredLines": 464,
+			"branches": 81.17,
+			"functions": 98.03,
+			"statements": 91.72
+		},
+		{
+			"file": "src/lib/utils/vehicleCatalog.ts",
+			"lines": 97.35,
+			"lineCount": 151,
+			"coveredLines": 147,
+			"branches": 82.9,
+			"functions": 92.42,
+			"statements": 93.47
+		},
+		{
+			"file": "src/routes/(app)/+layout.svelte",
+			"lines": 0,
+			"lineCount": 3,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/(app)/community/upload/+page.svelte",
+			"lines": 0,
+			"lineCount": 1,
+			"coveredLines": 0,
+			"branches": 100,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/(app)/dashboard/+page.svelte",
+			"lines": 0,
+			"lineCount": 178,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/(app)/jobs/+page.svelte",
+			"lines": 0,
+			"lineCount": 53,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/(app)/library/+page.svelte",
+			"lines": 0,
+			"lineCount": 576,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/(app)/library/edit/[id]/+page.svelte",
+			"lines": 0,
+			"lineCount": 211,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/(app)/library/upload/+page.svelte",
+			"lines": 0,
+			"lineCount": 424,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/(app)/plotter/+page.svelte",
+			"lines": 0,
+			"lineCount": 401,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/(app)/settings/+page.svelte",
+			"lines": 0,
+			"lineCount": 719,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/(app)/studio/+page.svelte",
+			"lines": 0,
+			"lineCount": 1283,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/(app)/studio/agent/+page.svelte",
+			"lines": 0,
+			"lineCount": 184,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/(app)/support/tickets/[id]/+page.svelte",
+			"lines": 0,
+			"lineCount": 16,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/(app)/support/tickets/+page.svelte",
+			"lines": 0,
+			"lineCount": 34,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/(auth)/+layout.svelte",
+			"lines": 0,
+			"lineCount": 3,
+			"coveredLines": 0,
+			"branches": 100,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/(auth)/join/[token]/+page.svelte",
+			"lines": 0,
+			"lineCount": 111,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/(auth)/login/+page.svelte",
+			"lines": 0,
+			"lineCount": 66,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/(auth)/signup/+page.svelte",
+			"lines": 0,
+			"lineCount": 74,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/(auth)/verify/+page.svelte",
+			"lines": 0,
+			"lineCount": 21,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/(marketing)/+layout.svelte",
+			"lines": 0,
+			"lineCount": 2,
+			"coveredLines": 0,
+			"branches": 100,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/(marketing)/+page.svelte",
+			"lines": 0,
+			"lineCount": 25,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/(marketing)/about/+page.svelte",
+			"lines": 100,
+			"lineCount": 0,
+			"coveredLines": 0,
+			"branches": 100,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/routes/(marketing)/agent/+page.svelte",
+			"lines": 0,
+			"lineCount": 52,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/(marketing)/changelog/+page.svelte",
+			"lines": 0,
+			"lineCount": 18,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/(marketing)/faq/+page.svelte",
+			"lines": 0,
+			"lineCount": 25,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/(marketing)/features/+page.svelte",
+			"lines": 0,
+			"lineCount": 9,
+			"coveredLines": 0,
+			"branches": 100,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/(marketing)/insights/[slug]/+page.server.ts",
+			"lines": 0,
+			"lineCount": 20,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/(marketing)/insights/[slug]/+page.svelte",
+			"lines": 0,
+			"lineCount": 35,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/(marketing)/insights/+page.server.ts",
+			"lines": 0,
+			"lineCount": 13,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/(marketing)/insights/+page.svelte",
+			"lines": 0,
+			"lineCount": 39,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/(marketing)/pricing/+page.svelte",
+			"lines": 0,
+			"lineCount": 55,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/(marketing)/privacy/+page.svelte",
+			"lines": 100,
+			"lineCount": 0,
+			"coveredLines": 0,
+			"branches": 100,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/routes/(marketing)/solutions/commercial/+page.svelte",
+			"lines": 100,
+			"lineCount": 0,
+			"coveredLines": 0,
+			"branches": 100,
+			"functions": 0,
+			"statements": 100
+		},
+		{
+			"file": "src/routes/(marketing)/solutions/custom/+page.svelte",
+			"lines": 100,
+			"lineCount": 0,
+			"coveredLines": 0,
+			"branches": 100,
+			"functions": 0,
+			"statements": 100
+		},
+		{
+			"file": "src/routes/(marketing)/solutions/residential/+page.svelte",
+			"lines": 100,
+			"lineCount": 0,
+			"coveredLines": 0,
+			"branches": 100,
+			"functions": 0,
+			"statements": 100
+		},
+		{
+			"file": "src/routes/(marketing)/solutions/vehicle/+page.svelte",
+			"lines": 100,
+			"lineCount": 0,
+			"coveredLines": 0,
+			"branches": 100,
+			"functions": 0,
+			"statements": 100
+		},
+		{
+			"file": "src/routes/(marketing)/support/+page.svelte",
+			"lines": 0,
+			"lineCount": 47,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/(marketing)/support/ticket/[id]/+page.svelte",
+			"lines": 0,
+			"lineCount": 14,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/(marketing)/terms/+page.svelte",
+			"lines": 0,
+			"lineCount": 2,
+			"coveredLines": 0,
+			"branches": 100,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/+error.svelte",
+			"lines": 0,
+			"lineCount": 26,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/+layout.svelte",
+			"lines": 0,
+			"lineCount": 11,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/admin/+layout.svelte",
+			"lines": 0,
+			"lineCount": 45,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/admin/+page.svelte",
+			"lines": 0,
+			"lineCount": 160,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/admin/analytics/+page.svelte",
+			"lines": 0,
+			"lineCount": 126,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/admin/billing/+page.svelte",
+			"lines": 0,
+			"lineCount": 111,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/admin/coupons/+page.svelte",
+			"lines": 0,
+			"lineCount": 163,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/admin/emails/+page.svelte",
+			"lines": 0,
+			"lineCount": 42,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/admin/errors/+page.svelte",
+			"lines": 0,
+			"lineCount": 84,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/admin/insights/[id]/+page.svelte",
+			"lines": 0,
+			"lineCount": 111,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/admin/insights/+page.svelte",
+			"lines": 0,
+			"lineCount": 74,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/admin/patterns/+page.svelte",
+			"lines": 0,
+			"lineCount": 41,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/admin/plotters/+page.svelte",
+			"lines": 0,
+			"lineCount": 90,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/admin/products/+page.svelte",
+			"lines": 0,
+			"lineCount": 214,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/admin/reports/+page.svelte",
+			"lines": 0,
+			"lineCount": 73,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/admin/revenue/+page.svelte",
+			"lines": 0,
+			"lineCount": 133,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/admin/settings/+page.svelte",
+			"lines": 0,
+			"lineCount": 59,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/admin/support/[id]/+page.svelte",
+			"lines": 0,
+			"lineCount": 287,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/admin/support/+page.svelte",
+			"lines": 0,
+			"lineCount": 56,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/admin/tests/+page.svelte",
+			"lines": 0,
+			"lineCount": 77,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/admin/uploads/+page.svelte",
+			"lines": 0,
+			"lineCount": 149,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/admin/users/+page.svelte",
+			"lines": 0,
+			"lineCount": 348,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/api/admin/analytics/+server.ts",
+			"lines": 18.05,
+			"lineCount": 72,
+			"coveredLines": 13,
+			"branches": 4.22,
+			"functions": 25,
+			"statements": 14.89
+		},
+		{
+			"file": "src/routes/api/admin/attention/+server.ts",
+			"lines": 36.84,
+			"lineCount": 19,
+			"coveredLines": 7,
+			"branches": 21.42,
+			"functions": 33.33,
+			"statements": 33.33
+		},
+		{
+			"file": "src/routes/api/admin/billing/+server.ts",
+			"lines": 31.42,
+			"lineCount": 35,
+			"coveredLines": 11,
+			"branches": 5.35,
+			"functions": 33.33,
+			"statements": 30.76
+		},
+		{
+			"file": "src/routes/api/admin/billing/credits/+server.ts",
+			"lines": 20,
+			"lineCount": 35,
+			"coveredLines": 7,
+			"branches": 5,
+			"functions": 40,
+			"statements": 20.93
+		},
+		{
+			"file": "src/routes/api/admin/billing/health/+server.ts",
+			"lines": 77.77,
+			"lineCount": 9,
+			"coveredLines": 7,
+			"branches": 75,
+			"functions": 66.66,
+			"statements": 72.72
+		},
+		{
+			"file": "src/routes/api/admin/billing/refund/+server.ts",
+			"lines": 47.05,
+			"lineCount": 17,
+			"coveredLines": 8,
+			"branches": 25,
+			"functions": 100,
+			"statements": 47.36
+		},
+		{
+			"file": "src/routes/api/admin/billing/repair/+server.ts",
+			"lines": 31.57,
+			"lineCount": 19,
+			"coveredLines": 6,
+			"branches": 16.66,
+			"functions": 66.66,
+			"statements": 32
+		},
+		{
+			"file": "src/routes/api/admin/billing/subscription/+server.ts",
+			"lines": 100,
+			"lineCount": 49,
+			"coveredLines": 49,
+			"branches": 93.47,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/routes/api/admin/billing/sync/+server.ts",
+			"lines": 28,
+			"lineCount": 25,
+			"coveredLines": 7,
+			"branches": 30,
+			"functions": 100,
+			"statements": 30.76
+		},
+		{
+			"file": "src/routes/api/admin/coupons/+server.ts",
+			"lines": 24.52,
+			"lineCount": 53,
+			"coveredLines": 13,
+			"branches": 11.11,
+			"functions": 80,
+			"statements": 22.22
+		},
+		{
+			"file": "src/routes/api/admin/demand/+server.ts",
+			"lines": 47.61,
+			"lineCount": 21,
+			"coveredLines": 10,
+			"branches": 27.77,
+			"functions": 83.33,
+			"statements": 50
+		},
+		{
+			"file": "src/routes/api/admin/emails/+server.ts",
+			"lines": 22.58,
+			"lineCount": 31,
+			"coveredLines": 7,
+			"branches": 21.05,
+			"functions": 100,
+			"statements": 26.47
+		},
+		{
+			"file": "src/routes/api/admin/errors/[id]/+server.ts",
+			"lines": 77.77,
+			"lineCount": 9,
+			"coveredLines": 7,
+			"branches": 66.66,
+			"functions": 100,
+			"statements": 80
+		},
+		{
+			"file": "src/routes/api/admin/errors/+server.ts",
+			"lines": 57.14,
+			"lineCount": 14,
+			"coveredLines": 8,
+			"branches": 12.5,
+			"functions": 40,
+			"statements": 60
+		},
+		{
+			"file": "src/routes/api/admin/insights/[id]/+server.ts",
+			"lines": 62.5,
+			"lineCount": 16,
+			"coveredLines": 10,
+			"branches": 41.66,
+			"functions": 100,
+			"statements": 64.7
+		},
+		{
+			"file": "src/routes/api/admin/insights/+server.ts",
+			"lines": 47.61,
+			"lineCount": 21,
+			"coveredLines": 10,
+			"branches": 11.9,
+			"functions": 50,
+			"statements": 50
+		},
+		{
+			"file": "src/routes/api/admin/pattern-options/+server.ts",
+			"lines": 29.16,
+			"lineCount": 24,
+			"coveredLines": 7,
+			"branches": 9.09,
+			"functions": 33.33,
+			"statements": 28.12
+		},
+		{
+			"file": "src/routes/api/admin/plotters/[id]/+server.ts",
+			"lines": 77.77,
+			"lineCount": 9,
+			"coveredLines": 7,
+			"branches": 66.66,
+			"functions": 100,
+			"statements": 80
+		},
+		{
+			"file": "src/routes/api/admin/plotters/+server.ts",
+			"lines": 57.14,
+			"lineCount": 14,
+			"coveredLines": 8,
+			"branches": 11.11,
+			"functions": 40,
+			"statements": 60
+		},
+		{
+			"file": "src/routes/api/admin/products/+server.ts",
+			"lines": 9.73,
+			"lineCount": 113,
+			"coveredLines": 11,
+			"branches": 4.44,
+			"functions": 21.42,
+			"statements": 9.91
+		},
+		{
+			"file": "src/routes/api/admin/promo-banner/+server.ts",
+			"lines": 47.82,
+			"lineCount": 23,
+			"coveredLines": 11,
+			"branches": 36.11,
+			"functions": 80,
+			"statements": 51.72
+		},
+		{
+			"file": "src/routes/api/admin/reports/+server.ts",
+			"lines": 40,
+			"lineCount": 30,
+			"coveredLines": 12,
+			"branches": 11.9,
+			"functions": 75,
+			"statements": 42.85
+		},
+		{
+			"file": "src/routes/api/admin/revenue/+server.ts",
+			"lines": 8.05,
+			"lineCount": 149,
+			"coveredLines": 12,
+			"branches": 1.97,
+			"functions": 10,
+			"statements": 6.59
+		},
+		{
+			"file": "src/routes/api/admin/settings/+server.ts",
+			"lines": 36.11,
+			"lineCount": 36,
+			"coveredLines": 13,
+			"branches": 16.12,
+			"functions": 60,
+			"statements": 33.33
+		},
+		{
+			"file": "src/routes/api/admin/stats/+server.ts",
+			"lines": 10,
+			"lineCount": 70,
+			"coveredLines": 7,
+			"branches": 5.45,
+			"functions": 33.33,
+			"statements": 10.38
+		},
+		{
+			"file": "src/routes/api/admin/support/[id]/+server.ts",
+			"lines": 8.66,
+			"lineCount": 127,
+			"coveredLines": 11,
+			"branches": 1.64,
+			"functions": 17.64,
+			"statements": 9.09
+		},
+		{
+			"file": "src/routes/api/admin/support/+server.ts",
+			"lines": 18.75,
+			"lineCount": 16,
+			"coveredLines": 3,
+			"branches": 10,
+			"functions": 16.66,
+			"statements": 21.05
+		},
+		{
+			"file": "src/routes/api/admin/support/accounts/+server.ts",
+			"lines": 62.5,
+			"lineCount": 8,
+			"coveredLines": 5,
+			"branches": 25,
+			"functions": 100,
+			"statements": 66.66
+		},
+		{
+			"file": "src/routes/api/admin/tests/+server.ts",
+			"lines": 100,
+			"lineCount": 4,
+			"coveredLines": 4,
+			"branches": 100,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/routes/api/admin/user-patterns/[id]/+server.ts",
+			"lines": 25,
+			"lineCount": 52,
+			"coveredLines": 13,
+			"branches": 8.16,
+			"functions": 37.5,
+			"statements": 23.52
+		},
+		{
+			"file": "src/routes/api/admin/user-patterns/+server.ts",
+			"lines": 20,
+			"lineCount": 20,
+			"coveredLines": 4,
+			"branches": 16.66,
+			"functions": 12.5,
+			"statements": 21.73
+		},
+		{
+			"file": "src/routes/api/admin/user-patterns/stats/+server.ts",
+			"lines": 8.63,
+			"lineCount": 139,
+			"coveredLines": 12,
+			"branches": 1.48,
+			"functions": 3.84,
+			"statements": 7.05
+		},
+		{
+			"file": "src/routes/api/admin/users/[uid]/+server.ts",
+			"lines": 25,
+			"lineCount": 40,
+			"coveredLines": 10,
+			"branches": 31.25,
+			"functions": 40,
+			"statements": 26.19
+		},
+		{
+			"file": "src/routes/api/admin/users/+server.ts",
+			"lines": 19.64,
+			"lineCount": 56,
+			"coveredLines": 11,
+			"branches": 7.57,
+			"functions": 75,
+			"statements": 19.35
+		},
+		{
+			"file": "src/routes/api/admin/vehicle-media/+server.ts",
+			"lines": 25.8,
+			"lineCount": 124,
+			"coveredLines": 32,
+			"branches": 13.6,
+			"functions": 38.46,
+			"statements": 24.05
+		},
+		{
+			"file": "src/routes/api/agent/download/+server.ts",
+			"lines": 0,
+			"lineCount": 12,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/api/billing/cancel/+server.ts",
+			"lines": 100,
+			"lineCount": 63,
+			"coveredLines": 63,
+			"branches": 92.98,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/routes/api/billing/checkout/+server.ts",
+			"lines": 100,
+			"lineCount": 81,
+			"coveredLines": 81,
+			"branches": 95.37,
+			"functions": 77.77,
+			"statements": 97.82
+		},
+		{
+			"file": "src/routes/api/billing/credit/+server.ts",
+			"lines": 100,
+			"lineCount": 16,
+			"coveredLines": 16,
+			"branches": 100,
+			"functions": 66.66,
+			"statements": 95.23
+		},
+		{
+			"file": "src/routes/api/billing/email/+server.ts",
+			"lines": 100,
+			"lineCount": 18,
+			"coveredLines": 18,
+			"branches": 91.66,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/routes/api/billing/invoices/+server.ts",
+			"lines": 100,
+			"lineCount": 13,
+			"coveredLines": 13,
+			"branches": 93.75,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/routes/api/billing/pause/+server.ts",
+			"lines": 97.29,
+			"lineCount": 37,
+			"coveredLines": 36,
+			"branches": 81.25,
+			"functions": 100,
+			"statements": 97.67
+		},
+		{
+			"file": "src/routes/api/billing/payment-methods/+server.ts",
+			"lines": 88.88,
+			"lineCount": 45,
+			"coveredLines": 40,
+			"branches": 79.54,
+			"functions": 100,
+			"statements": 88.88
+		},
+		{
+			"file": "src/routes/api/billing/portal/+server.ts",
+			"lines": 100,
+			"lineCount": 26,
+			"coveredLines": 26,
+			"branches": 89.47,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/routes/api/billing/setup-intent/+server.ts",
+			"lines": 88.23,
+			"lineCount": 17,
+			"coveredLines": 15,
+			"branches": 70,
+			"functions": 100,
+			"statements": 89.47
+		},
+		{
+			"file": "src/routes/api/billing/setup/+server.ts",
+			"lines": 86.66,
+			"lineCount": 15,
+			"coveredLines": 13,
+			"branches": 50,
+			"functions": 100,
+			"statements": 87.5
+		},
+		{
+			"file": "src/routes/api/cron/billing-health/+server.ts",
+			"lines": 100,
+			"lineCount": 9,
+			"coveredLines": 9,
+			"branches": 75,
+			"functions": 100,
+			"statements": 90.9
+		},
+		{
+			"file": "src/routes/api/cron/monthly-report/+server.ts",
+			"lines": 11.32,
+			"lineCount": 53,
+			"coveredLines": 6,
+			"branches": 6.66,
+			"functions": 25,
+			"statements": 10.34
+		},
+		{
+			"file": "src/routes/api/cron/support-sweep/+server.ts",
+			"lines": 21.42,
+			"lineCount": 42,
+			"coveredLines": 9,
+			"branches": 7.69,
+			"functions": 25,
+			"statements": 19.56
+		},
+		{
+			"file": "src/routes/api/cuts/+server.ts",
+			"lines": 0,
+			"lineCount": 18,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/api/demand/+server.ts",
+			"lines": 0,
+			"lineCount": 12,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/api/enhance/+server.ts",
+			"lines": 0,
+			"lineCount": 24,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/api/orgs/[orgId]/groups/[groupId]/+server.ts",
+			"lines": 100,
+			"lineCount": 58,
+			"coveredLines": 58,
+			"branches": 94.73,
+			"functions": 100,
+			"statements": 98.46
+		},
+		{
+			"file": "src/routes/api/orgs/[orgId]/groups/[groupId]/members/[uid]/+server.ts",
+			"lines": 100,
+			"lineCount": 38,
+			"coveredLines": 38,
+			"branches": 100,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/routes/api/orgs/[orgId]/groups/+server.ts",
+			"lines": 100,
+			"lineCount": 25,
+			"coveredLines": 25,
+			"branches": 100,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/routes/api/orgs/[orgId]/shops/+server.ts",
+			"lines": 100,
+			"lineCount": 39,
+			"coveredLines": 39,
+			"branches": 87.5,
+			"functions": 100,
+			"statements": 97.56
+		},
+		{
+			"file": "src/routes/api/orgs/+server.ts",
+			"lines": 100,
+			"lineCount": 13,
+			"coveredLines": 13,
+			"branches": 100,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/routes/api/pdf-convert/+server.ts",
+			"lines": 0,
+			"lineCount": 28,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/api/plotter/send/+server.ts",
+			"lines": 0,
+			"lineCount": 41,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/api/promo-banner/+server.ts",
+			"lines": 0,
+			"lineCount": 13,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/api/reports/+server.ts",
+			"lines": 0,
+			"lineCount": 17,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/api/settings/pattern-options/+server.ts",
+			"lines": 0,
+			"lineCount": 3,
+			"coveredLines": 0,
+			"branches": 100,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/api/settings/plans/+server.ts",
+			"lines": 0,
+			"lineCount": 2,
+			"coveredLines": 0,
+			"branches": 100,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/api/settings/platform/+server.ts",
+			"lines": 0,
+			"lineCount": 2,
+			"coveredLines": 0,
+			"branches": 100,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/api/shops/[shopId]/invites/+server.ts",
+			"lines": 100,
+			"lineCount": 22,
+			"coveredLines": 22,
+			"branches": 95,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/routes/api/shops/[shopId]/members/[uid]/+server.ts",
+			"lines": 100,
+			"lineCount": 54,
+			"coveredLines": 54,
+			"branches": 97.22,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/routes/api/shops/+server.ts",
+			"lines": 100,
+			"lineCount": 21,
+			"coveredLines": 21,
+			"branches": 100,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/routes/api/shops/invites/[token]/+server.ts",
+			"lines": 100,
+			"lineCount": 14,
+			"coveredLines": 14,
+			"branches": 100,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/routes/api/shops/invites/[token]/accept/+server.ts",
+			"lines": 100,
+			"lineCount": 25,
+			"coveredLines": 25,
+			"branches": 81.25,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/routes/api/support/+server.ts",
+			"lines": 0,
+			"lineCount": 36,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/api/support/tickets/[id]/+server.ts",
+			"lines": 0,
+			"lineCount": 30,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/api/support/tickets/+server.ts",
+			"lines": 0,
+			"lineCount": 11,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/api/user/clear-history/+server.ts",
+			"lines": 100,
+			"lineCount": 13,
+			"coveredLines": 13,
+			"branches": 100,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/routes/api/user/delete-account/+server.ts",
+			"lines": 100,
+			"lineCount": 51,
+			"coveredLines": 51,
+			"branches": 90.62,
+			"functions": 85.71,
+			"statements": 98.38
+		},
+		{
+			"file": "src/routes/api/user/log-session/+server.ts",
+			"lines": 91.93,
+			"lineCount": 62,
+			"coveredLines": 57,
+			"branches": 84.9,
+			"functions": 83.33,
+			"statements": 91.86
+		},
+		{
+			"file": "src/routes/api/user/notification-prefs/+server.ts",
+			"lines": 100,
+			"lineCount": 7,
+			"coveredLines": 7,
+			"branches": 100,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/routes/api/user/sessions/+server.ts",
+			"lines": 81.81,
+			"lineCount": 11,
+			"coveredLines": 9,
+			"branches": 96.15,
+			"functions": 100,
+			"statements": 83.33
+		},
+		{
+			"file": "src/routes/api/user/welcome/+server.ts",
+			"lines": 100,
+			"lineCount": 15,
+			"coveredLines": 15,
+			"branches": 100,
+			"functions": 100,
+			"statements": 100
+		},
+		{
+			"file": "src/routes/api/users/active-shop/+server.ts",
+			"lines": 0,
+			"lineCount": 13,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/api/vectorize-cutout/+server.ts",
+			"lines": 0,
+			"lineCount": 32,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/api/vectorize-detect/+server.ts",
+			"lines": 0,
+			"lineCount": 79,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/api/vectorize-multi/+server.ts",
+			"lines": 0,
+			"lineCount": 99,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/api/vectorize/+server.ts",
+			"lines": 0,
+			"lineCount": 30,
+			"coveredLines": 0,
+			"branches": 0,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/api/version/+server.ts",
+			"lines": 0,
+			"lineCount": 1,
+			"coveredLines": 0,
+			"branches": 100,
+			"functions": 0,
+			"statements": 0
+		},
+		{
+			"file": "src/routes/webhook/stripe/+server.ts",
+			"lines": 99.31,
+			"lineCount": 147,
+			"coveredLines": 146,
+			"branches": 74.76,
+			"functions": 96.55,
+			"statements": 95.93
+		}
+	]
+}

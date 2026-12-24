@@ -49,8 +49,11 @@ export const POST: RequestHandler = async ({ request }) => {
 			connectedAccount,
 		);
 
-		await getAdminDb().doc(`users/${uid}`).set({
-			tier: 'free',
+		// Never demote an admin account because their billing was paused.
+		const ref = getAdminDb().doc(`users/${uid}`);
+		const isAdmin = (await ref.get()).data()?.tier === 'admin';
+		await ref.set({
+			...(isAdmin ? {} : { tier: 'free' }),
 			subscription: { pausedCollection: true },
 			updatedAt: FieldValue.serverTimestamp(),
 		}, { merge: true });

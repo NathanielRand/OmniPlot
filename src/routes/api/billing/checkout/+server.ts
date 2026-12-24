@@ -7,6 +7,7 @@ import { getConnectedCustomerId } from '$lib/server/stripe-customer';
 import { getOrgRole, roleAtLeast } from '$lib/server/org-auth';
 import { checkRateLimit, rateLimitedResponse } from '$lib/server/rate-limit';
 import { logServerError } from '$lib/server/log-error';
+import { clearCancelParams } from '$lib/billing-notices';
 import { PAID_TIERS, syncSubscriptionToFirestore } from '$lib/server/stripe-ledger';
 
 const SHOP_PLANS = ['starter', 'team', 'studio'];
@@ -108,7 +109,7 @@ export const POST: RequestHandler = async ({ request, url }) => {
 					items: [{ id: item.id, price: priceId }],
 					proration_behavior: 'always_invoice',
 					payment_behavior:   'error_if_incomplete',
-					cancel_at_period_end: false,
+					...clearCancelParams(existing),
 					metadata: { ...existing.metadata, uid, type: 'org', orgId, plan },
 				}, connectedAccount);
 				await syncSubscriptionToFirestore(updated);
@@ -148,7 +149,7 @@ export const POST: RequestHandler = async ({ request, url }) => {
 						// new tier on an unpaid invoice.
 						proration_behavior: 'always_invoice',
 						payment_behavior:   'error_if_incomplete',
-						cancel_at_period_end: false,
+						...clearCancelParams(existing),
 						metadata: { ...existing.metadata, uid, type: 'individual', tier },
 					}, connectedAccount);
 					// Write through so the UI flips immediately; the

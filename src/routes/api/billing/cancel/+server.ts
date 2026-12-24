@@ -5,6 +5,7 @@ import { stripe, connectedAccount } from '$lib/server/stripe';
 import { getAdminDb, verifyIdToken } from '$lib/server/firebase-admin';
 import { getOrgRole, roleAtLeast } from '$lib/server/org-auth';
 import { FieldValue } from 'firebase-admin/firestore';
+import { clearCancelParams } from '$lib/billing-notices';
 
 // Cancellation emails (scheduled / undone / ended) are NOT sent from here.
 // They're sent by the Stripe webhook off the actual subscription transition,
@@ -139,11 +140,7 @@ export const DELETE: RequestHandler = async ({ request }) => {
 		if (current.status === 'canceled') throw new HttpError(409, 'This subscription has already ended. Start a new plan instead.');
 		// Send exactly ONE of the two: Stripe also reports `cancel_at` when
 		// `cancel_at_period_end` is true, and rejects an update that sets both.
-		await stripe.subscriptions.update(
-			t.subId,
-			current.cancel_at_period_end ? { cancel_at_period_end: false } : { cancel_at: '' },
-			connectedAccount,
-		);
+		await stripe.subscriptions.update(t.subId, clearCancelParams(current), connectedAccount);
 
 		const db = getAdminDb();
 		if (t.kind === 'org') {
