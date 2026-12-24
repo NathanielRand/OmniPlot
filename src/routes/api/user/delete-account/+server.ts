@@ -16,14 +16,22 @@ async function deleteQuery(query: FirebaseFirestore.Query): Promise<void> {
 	}
 }
 
-async function cancelStripeSubscription(customerId: string | undefined): Promise<void> {
+// Cancels every live subscription on a customer. A genuine failure THROWS:
+// the caller must abort before deleting anything, otherwise the account is
+// gone while Stripe keeps charging the card. Only "already gone" is tolerated.
+async function cancelStripeSubscription(customerId: string | undefined | null): Promise<void> {
 	if (!customerId) return;
 	// No status filter — `subscriptions.list` already excludes fully canceled
 	// ones, and a `trialing`/`past_due` sub still needs to be stopped here too
 	// or it keeps invoicing a customer whose account no longer exists.
-	const subs = await stripe.subscriptions.list({ customer: customerId, limit: 10 }, connectedAccount);
+	const subs = await stripe.subscriptions.list({ customer: customerId, limit: 20 }, connectedAccount);
 	for (const sub of subs.data) {
-		await stripe.subscriptions.cancel(sub.id, {}, connectedAccount).catch(() => {});
+		try {
+			await stripe.subscriptions.cancel(sub.id, {}, connectedAccount);
+		} catch (e) {
+			if (e instanceof Stripe.errors.StripeError && e.code === 'resource_missing') continue;
+			throw e;
+		}
 	}
 }
 
@@ -43,21 +51,43 @@ export const POST: RequestHandler = async ({ request }) => {
 		const userSnap = await db.doc(`users/${uid}`).get();
 		const userData = userSnap.data() ?? {};
 
+		// Validate everything that can refuse the deletion BEFORE touching
+		// billing, so a refusal never leaves a cancelled subscription behind.
 		// Shop owners must resolve their shop first — there's no ownership
 		// transfer mechanism, so we refuse rather than orphan the shop's
-		// billing and remaining members.
-		if (userData.shopRole === 'owner' && userData.shopId) {
+		// billing and remaining members. Same for a team (org) with members.
+		const isShopOwner = userData.shopRole === 'owner' && !!userData.shopId;
+		if (isShopOwner) {
 			const members = await db.collection(`shops/${userData.shopId}/members`).get();
-			const otherMembers = members.docs.filter((d) => d.id !== uid);
-			if (otherMembers.length > 0) {
+			if (members.docs.some((d) => d.id !== uid)) {
 				return json({
 					error: 'You own a shop with other members. Transfer ownership or remove all other members before deleting your account.',
 				}, { status: 409 });
 			}
-			// Sole member — cancel the shop's subscription and remove the shop,
-			// along with any invites still pointing at it.
-			const shopSnap = await db.doc(`shops/${userData.shopId}`).get();
-			await cancelStripeSubscription(shopSnap.data()?.stripeCustomerId);
+		}
+		const ownedOrgs = await db.collection('orgs').where('ownerId', '==', uid).get();
+		for (const org of ownedOrgs.docs) {
+			const members = await db.collection(`orgs/${org.id}/members`).get();
+			if (members.docs.some((m) => m.id !== uid)) {
+				return json({
+					error: 'You own a team with other members. Transfer ownership or remove all other members before deleting your account.',
+				}, { status: 409 });
+			}
+		}
+		const customerIds = new Set<string>();
+		const addCustomer = (id: unknown) => { if (typeof id === 'string' && id) customerIds.add(id); };
+		addCustomer(userData.subscription?.stripeCustomerId);
+		for (const org of ownedOrgs.docs) addCustomer(org.data().stripeCustomerId);
+		if (isShopOwner) {
+			addCustomer((await db.doc(`shops/${userData.shopId}`).get()).data()?.stripeCustomerId);
+		}
+		// Billing before anything destructive: if Stripe can't cancel, we abort
+		// with the account intact rather than delete it while still charging.
+		for (const id of customerIds) await cancelStripeSubscription(id);
+
+		if (isShopOwner) {
+			// Sole member — remove the shop, along with any invites still
+			// pointing at it. (Billing is cancelled up front, below.)
 			await deleteQuery(db.collection('shopInvites').where('shopId', '==', userData.shopId));
 			await db.doc(`shops/${userData.shopId}/members/${uid}`).delete();
 			await db.doc(`shops/${userData.shopId}`).delete();
@@ -65,9 +95,6 @@ export const POST: RequestHandler = async ({ request }) => {
 			// Non-owner member — just leave the shop.
 			await db.doc(`shops/${userData.shopId}/members/${uid}`).delete().catch(() => {});
 		}
-
-		// Cancel the user's own individual subscription (if any).
-		await cancelStripeSubscription(userData.subscription?.stripeCustomerId);
 
 		// Remove owned Firestore data.
 		await Promise.all([

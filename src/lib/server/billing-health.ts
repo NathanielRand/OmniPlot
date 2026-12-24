@@ -90,6 +90,16 @@ export async function checkBillingHealth(): Promise<HealthCheck[]> {
 		if (ours.status !== 'enabled') { add('webhook delivery', false, `Webhook endpoint ${ours.id} is ${ours.status}`); return; }
 
 		const subscribed = new Set(ours.enabled_events);
+
+		// Financial notice emails fire off these events. If the endpoint isn't
+		// subscribed to one, that email silently never sends.
+		const NOTICE_EVENTS = [
+			'customer.subscription.updated', 'customer.subscription.deleted', 'customer.subscription.trial_will_end',
+			'invoice.upcoming', 'invoice.paid', 'invoice.payment_failed', 'invoice.payment_action_required', 'charge.refunded',
+		];
+		const missing = subscribed.has('*') ? [] : NOTICE_EVENTS.filter((t) => !subscribed.has(t));
+		add('billing notice events subscribed', missing.length === 0,
+			missing.length ? `Webhook endpoint ${ours.id} is not subscribed to: ${missing.join(', ')} — those emails will never send` : 'all billing notice events enabled');
 		const now = Math.floor(Date.now() / 1000);
 		const events = await stripe.events.list({ limit: 100, created: { gte: now - 3 * 86400, lte: now - 3600 } }, connectedAccount);
 		const pending = events.data.filter((e) => e.pending_webhooks > 0 && (subscribed.has('*') || subscribed.has(e.type)));

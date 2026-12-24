@@ -36,7 +36,7 @@ export interface UserProfile {
 		stripeCustomerId:     string | null;
 		stripePriceId:        string | null;
 		stripeSubscriptionId: string | null;
-		status: "active" | "canceled" | "past_due" | "trialing" | "paused" | null;
+		status: "active" | "canceled" | "past_due" | "trialing" | "paused" | "unpaid" | "incomplete" | "incomplete_expired" | null;
 		// True when billing is on hold via self-service `pause_collection` —
 		// distinct from `status`, which Stripe leaves as "active" throughout.
 		pausedCollection: boolean;
@@ -52,6 +52,17 @@ export interface UserProfile {
 		defaultMaterial: string | null;
 		units: "inches" | "mm";
 		autoNest: boolean;
+	};
+
+	// Optional email/alert preferences. Financial notices (receipts, upcoming
+	// charges, failed payments, cancellations, refunds) are NOT in here and
+	// cannot be disabled — see $lib/billing-notices.
+	notificationPrefs: {
+		jobComplete: boolean;
+		jobFailed: boolean;
+		usageWarning: boolean;
+		changelog: boolean;
+		newsletter: boolean;
 	};
 
 	// Session tracking — used for concurrent-session enforcement
@@ -80,6 +91,7 @@ export interface Organization {
 	stripeCustomerId: string | null;
 	stripePriceId: string | null;
 	subscriptionStatus: "active" | "canceled" | "past_due" | "trialing" | null;
+	cancelAtPeriodEnd: boolean;
 	currentPeriodEnd: Date | null;
 	createdAt: Date;
 	updatedAt: Date;

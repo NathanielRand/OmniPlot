@@ -6,6 +6,7 @@
 	import EarlyAccessBadge from "$lib/components/ui/EarlyAccessBadge.svelte";
 	import ThemeToggle from "$lib/components/ui/ThemeToggle.svelte";
 	import CreditNoticeBanner from "$lib/components/ui/CreditNoticeBanner.svelte";
+	import BillingStatusBanner from "$lib/components/ui/BillingStatusBanner.svelte";
 	import PlotterStatusBadge from "./PlotterStatusBadge.svelte";
 	import { uiStore, userStore, shopStore, agentStore, changelogStore, supportStore, plansStore, platformStore } from "$lib/stores";
 	import { APP_NAV, LATEST_VERSION } from "$lib/config";
@@ -488,6 +489,7 @@
 
 		<!-- Page content -->
 		<main class="app-main">
+			<BillingStatusBanner />
 			{@render children()}
 		</main>
 	</div>

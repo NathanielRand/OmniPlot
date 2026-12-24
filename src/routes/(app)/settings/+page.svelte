@@ -252,13 +252,39 @@
 	}
 
 	// Notification prefs
-	let notifs = $state({
+	let notifs = $state({ ...(userStore.user?.notificationPrefs ?? {
 		jobComplete: true,
 		jobFailed: true,
 		usageWarning: true,
 		newsletter: false,
 		changelog: true,
+	}) });
+	let notifsSaving = $state(false);
+	let notifsDirty  = $state(false);
+	// The profile can finish loading after this page mounts — follow it until the
+	// user starts editing, so Save never writes stale defaults over saved prefs.
+	$effect(() => {
+		const saved = userStore.user?.notificationPrefs;
+		if (saved && !notifsDirty) notifs = { ...saved };
 	});
+	async function saveNotifs() {
+		notifsSaving = true;
+		try {
+			const token = await auth.currentUser?.getIdToken();
+			const res = await fetch("/api/user/notification-prefs", {
+				method: "PUT",
+				headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+				body: JSON.stringify({ prefs: notifs }),
+			});
+			if (!res.ok) throw new Error((await res.json()).error ?? "Failed");
+			notifsDirty = false;
+			toastStore.success("Notification preferences saved");
+		} catch (err) {
+			toastStore.error("Could not save preferences", err instanceof Error ? err.message : "");
+		} finally {
+			notifsSaving = false;
+		}
+	}
 
 	// ─── Team / Shop state ────────────────────────
 	let shop           = $state<Shop | null>(null);
@@ -474,6 +500,33 @@
 			cancelLoading = false;
 		}
 	}
+
+	// ─── Team subscription cancel / undo (owner only) ───
+	let confirmOrgCancelOpen = $state(false);
+	let orgCancelLoading     = $state(false);
+	async function orgCancelRequest(method: "POST" | "PUT" | "DELETE", okTitle: string, okMsg: string) {
+		if (!org) return;
+		orgCancelLoading = true;
+		try {
+			const token = await auth.currentUser?.getIdToken();
+			const res = await fetch("/api/billing/cancel", {
+				method,
+				headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+				body: JSON.stringify({ type: "org", orgId: org.id }),
+			});
+			if (!res.ok) throw new Error((await res.json()).error ?? "Failed");
+			confirmOrgCancelOpen = false;
+			org = await getOrg(org.id);
+			toastStore.success(okTitle, okMsg);
+		} catch (err) {
+			toastStore.error("Could not update team subscription", err instanceof Error ? err.message : "");
+		} finally {
+			orgCancelLoading = false;
+		}
+	}
+	const handleOrgCancelNow  = () => orgCancelRequest("PUT", "Team subscription canceled", "Your team plan has ended and you won't be charged again.");
+	const handleOrgCancel     = () => orgCancelRequest("POST", "Team subscription canceled", "Your team keeps access until the end of the billing period.");
+	const handleOrgReactivate = () => orgCancelRequest("DELETE", "Team subscription reactivated", "Your team plan will continue as normal.");
 
 	async function handleReactivate() {
 		cancelLoading = true;
@@ -1178,10 +1231,10 @@
 								<div class="billing-plan__desc">Renews {fmtDate(sub.currentPeriodEnd)}</div>
 							{:else if sub?.status === "trialing" && sub.trialEnd}
 								<div class="billing-plan__desc">Trial ends {fmtDate(sub.trialEnd)}</div>
-							{:else if sub?.status === "past_due"}
-								<div class="billing-plan__desc billing-plan__desc--warn">Payment past due — update your card below</div>
-							{:else if sub?.status === "canceled" && sub.currentPeriodEnd}
-								<div class="billing-plan__desc billing-plan__desc--warn">Access until {fmtDate(sub.currentPeriodEnd)}</div>
+							{:else if sub?.status === "past_due" || sub?.status === "unpaid"}
+															<div class="billing-plan__desc billing-plan__desc--warn">Payment past due — update your card below</div>
+							{:else if sub?.status === "canceled" || sub?.status === "incomplete_expired"}
+								<div class="billing-plan__desc billing-plan__desc--warn">Subscription ended — you're on the Free plan</div>
 							{:else if tier === "free" && limit}
 								<div class="billing-plan__desc">{limit} cut{limit !== 1 ? "s" : ""} per {daily ? "day" : "30 days"}</div>
 							{/if}
@@ -1226,39 +1279,48 @@
 					<div class="billing-plan__actions">
 						{#if tier !== "pro" && tier !== "admin"}
 							<Button variant="primary" size="sm" onclick={uiStore.openPricing}>
-								Upgrade plan
-							</Button>
+								Upgrade Plan
+								</Button>
 						{/if}
 						{#if sub?.stripeCustomerId}
 							<Button variant="secondary" size="sm" loading={portalLoading} onclick={() => handlePortal("individual")}>
-								Manage billing
-							</Button>
-						{/if}
-						{#if sub?.pausedCollection}
-							<Button variant="secondary" size="sm" loading={pauseLoading} onclick={handleResumePause}>
-								Resume plan
-							</Button>
-						{:else if sub?.status === "active" || sub?.status === "trialing"}
-							{#if sub.cancelAtPeriodEnd}
-								<Button variant="secondary" size="sm" loading={cancelLoading} onclick={handleReactivate}>
-									Undo cancellation
+								Manage Billing
 								</Button>
-							{:else}
+								{/if}
+								{#if sub?.pausedCollection}
+								<Button variant="secondary" size="sm" loading={pauseLoading} onclick={handleResumePause}>
+								Resume Plan
+								</Button>
+								<!-- A paused plan is still a subscription that can be ended. -->
+								<Button variant="ghost" size="sm" onclick={() => (confirmCancelNowOpen = true)}>
+								Cancel Plan
+								</Button>
+								{:else if sub?.status === "past_due" || sub?.status === "unpaid"}
+															<!-- Past-due users must be able to cancel too (no further retries/charges). -->
+								<Button variant="ghost" size="sm" onclick={() => (confirmCancelNowOpen = true)}>
+								Cancel Plan
+								</Button>
+								{:else if sub?.status === "active" || sub?.status === "trialing"}
+								{#if sub.cancelAtPeriodEnd}
+								<Button variant="secondary" size="sm" loading={cancelLoading} onclick={handleReactivate}>
+									Undo Cancellation
+								</Button>
+								{:else}
 								{#if sub.status === "active"}
 									<Button variant="secondary" size="sm" onclick={() => (confirmPauseOpen = true)}>
-										Pause plan
+										Pause Plan
 									</Button>
 								{/if}
 								<Button variant="ghost" size="sm" onclick={() => (confirmCancelOpen = true)}>
-									Cancel plan
+									Cancel Plan
 								</Button>
-							{/if}
-						{/if}
+								{/if}
+								{/if}
 					</div>
 				</div>
 
-				{#if sub?.status === "past_due"}
-					<div class="billing-alert" style="margin-top:12px">
+				{#if sub?.status === "past_due" || sub?.status === "unpaid"}
+									<div class="billing-alert" style="margin-top:12px">
 						<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
 						Payment failed. Add or update a card below to restore access.
 					</div>
@@ -1423,11 +1485,10 @@
 								role="switch"
 								aria-checked={notifs[key]}
 								aria-label={label}
-								onclick={() =>
-									(notifs = {
-										...notifs,
-										[key]: !notifs[key],
-									})}
+								onclick={() => {
+									notifsDirty = true;
+									notifs = { ...notifs, [key]: !notifs[key] };
+								}}
 							>
 								<span class="toggle__thumb" aria-hidden="true"
 								></span>
@@ -1436,17 +1497,32 @@
 					{/each}
 				</div>
 
+				<div class="notif-locked">
+					<h3 class="settings-section-title" style="font-size:0.9375rem">Billing Notices</h3>
+					<p class="form-hint" style="margin:-4px 0 10px">
+						These keep you informed about your money and can't be turned off. They go to your
+						billing email{userStore.user?.billingEmail ?? userStore.user?.email ? ` (${userStore.user?.billingEmail ?? userStore.user?.email})` : ""}.
+					</p>
+					{#each [["Upcoming charges", "A heads-up before your plan renews."], ["Receipts and refunds", "Confirmation of every payment and refund."], ["Payment problems", "Failed or unconfirmed payments that could interrupt your plan."], ["Subscription changes", "Cancellations, reactivations and plan endings."]] as [label, desc]}
+						<div class="notif-row">
+							<div>
+								<div class="notif-label">{label}</div>
+								<div class="notif-desc">{desc}</div>
+							</div>
+							<span class="notif-locked__tag">Always On</span>
+						</div>
+					{/each}
+				</div>
+
 				<div class="form-actions">
 					<Button
 						variant="primary"
 						size="sm"
-						onclick={() =>
-							toastStore.success(
-								"Notification preferences saved",
-							)}
-					>
-						Save preferences
-					</Button>
+						loading={notifsSaving}
+						onclick={saveNotifs}
+						>
+						Save Preferences
+						</Button>
 				</div>
 			</div>
 
@@ -1497,8 +1573,8 @@
 					</div>
 					<div class="form-actions">
 						<Button variant="primary" size="sm" onclick={uiStore.openPricing}>
-							Upgrade plan
-						</Button>
+							Upgrade Plan
+							</Button>
 					</div>
 
 				{:else if !shop}
@@ -1547,12 +1623,24 @@
 						{#if userStore.user?.shopRole === "owner"}
 							{#if orgStatus === "active" || orgStatus === "trialing"}
 								<Button variant="secondary" size="sm" loading={portalLoading} onclick={() => handlePortal("org")}>
-									Manage billing
+									Manage Billing
 								</Button>
+								{#if org?.cancelAtPeriodEnd}
+									<Button variant="secondary" size="sm" loading={orgCancelLoading} onclick={handleOrgReactivate}>
+										Undo Cancellation
+									</Button>
+								{:else if org}
+									<Button variant="ghost" size="sm" onclick={() => (confirmOrgCancelOpen = true)}>
+										Cancel Plan
+									</Button>
+								{/if}
 							{:else if orgStatus === "past_due"}
 								<Button variant="danger" size="sm" loading={portalLoading} onclick={() => handlePortal("org")}>
-									Update payment
-								</Button>
+									Update Payment
+									</Button>
+									<Button variant="ghost" size="sm" loading={orgCancelLoading} onclick={handleOrgCancelNow}>
+									Cancel Plan
+									</Button>
 							{:else if org}
 								<Button variant="primary" size="sm" loading={checkoutLoading} onclick={() => redirectToOrgCheckout(org!.id, orgPlan)}>
 									Activate plan
@@ -1560,6 +1648,12 @@
 							{/if}
 						{/if}
 					</div>
+
+					{#if org?.cancelAtPeriodEnd && org.currentPeriodEnd && (orgStatus === "active" || orgStatus === "trialing")}
+						<div class="billing-alert" style="margin-bottom:16px">
+							Team plan cancels on {fmtDate(org.currentPeriodEnd)} — your team keeps access until then.
+						</div>
+					{/if}
 
 					{#if orgStatus === "past_due"}
 						<div class="billing-alert" style="margin-bottom:16px">
@@ -1990,28 +2084,34 @@
 					</Button>
 				</div>
 
-				{#if userStore.user?.subscription?.status === "active" || userStore.user?.subscription?.status === "trialing"}
-					<div class="danger-card">
+				{#if ["active", "trialing", "past_due", "unpaid"].includes(userStore.user?.subscription?.status ?? "") || userStore.user?.subscription?.pausedCollection}
+									{@const dangerSub = userStore.user!.subscription}
+									{@const endsNow = dangerSub.status === "past_due" || dangerSub.status === "unpaid" || dangerSub.pausedCollection}
+									<div class="danger-card">
 						<div>
 							<div class="danger-card__title">
-								Cancel subscription
-							</div>
+								Cancel Subscription
+								</div>
 							<p class="danger-card__desc">
-								{#if userStore.user.subscription.cancelAtPeriodEnd}
-									Your plan is already set to cancel on {fmtDate(userStore.user.subscription.currentPeriodEnd)}.
+								{#if dangerSub.cancelAtPeriodEnd}
+									Your plan is already set to cancel on {fmtDate(dangerSub.currentPeriodEnd)}.
 								{:else}
-									Your plan will revert to Free at the end of the
-									billing period.
+									{#if endsNow}
+										Ends your plan now and stops all future charges.
+									{:else}
+										Your plan will revert to Free at the end of the
+										billing period.
+									{/if}
 								{/if}
 							</p>
 						</div>
-						{#if userStore.user.subscription.cancelAtPeriodEnd}
+						{#if dangerSub.cancelAtPeriodEnd}
 							<Button variant="secondary" size="sm" loading={cancelLoading} onclick={handleReactivate}>
-								Undo cancellation
+								Undo Cancellation
 							</Button>
 						{:else}
-							<Button variant="danger" size="sm" onclick={() => (confirmCancelOpen = true)}>
-								Cancel plan
+							<Button variant="danger" size="sm" onclick={() => (endsNow ? (confirmCancelNowOpen = true) : (confirmCancelOpen = true))}>
+								Cancel Plan
 							</Button>
 						{/if}
 					</div>
@@ -2050,8 +2150,8 @@
 				</p>
 			</div>
 			<div class="cancel-confirm__actions">
-				<Button variant="ghost" size="sm" onclick={() => (confirmCancelOpen = false)}>Keep plan</Button>
-				<Button variant="danger" size="sm" loading={cancelLoading} onclick={handleCancel}>Confirm cancellation</Button>
+				<Button variant="ghost" size="sm" onclick={() => (confirmCancelOpen = false)}>Keep Plan</Button>
+				<Button variant="danger" size="sm" loading={cancelLoading} onclick={handleCancel}>Confirm Cancellation</Button>
 			</div>
 			<button
 				type="button"
@@ -2073,12 +2173,31 @@
 				<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
 				<p>
 					This ends your access <strong>immediately</strong> — you drop to the Free plan right
-					now. There's no refund or credit for the remaining time on this billing period.
+					now and won't be charged again. There's no refund or credit for the remaining time on this billing period.
 				</p>
 			</div>
 			<div class="cancel-confirm__actions">
-				<Button variant="ghost" size="sm" onclick={() => (confirmCancelNowOpen = false)}>Never mind</Button>
-				<Button variant="danger" size="sm" loading={cancelLoading} onclick={handleCancelNow}>Cancel immediately</Button>
+				<Button variant="ghost" size="sm" onclick={() => (confirmCancelNowOpen = false)}>Never Mind</Button>
+				<Button variant="danger" size="sm" loading={cancelLoading} onclick={handleCancelNow}>Cancel Immediately</Button>
+			</div>
+		</div>
+	</div>
+{/if}
+
+{#if confirmOrgCancelOpen}
+	<div class="cancel-confirm-overlay" role="button" tabindex="-1" aria-label="Close dialog" onclick={() => (confirmOrgCancelOpen = false)} onkeydown={(e) => e.key === 'Escape' && (confirmOrgCancelOpen = false)}>
+		<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+		<div class="cancel-confirm" onclick={(e) => e.stopPropagation()}>
+			<div class="cancel-confirm__body">
+				<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+				<p>
+					Your whole team keeps access until <strong>{fmtDate(org?.currentPeriodEnd)}</strong>, then the team plan
+									ends. You won't be charged again, and you can undo this before then.
+				</p>
+			</div>
+			<div class="cancel-confirm__actions">
+				<Button variant="ghost" size="sm" onclick={() => (confirmOrgCancelOpen = false)}>Keep Plan</Button>
+				<Button variant="danger" size="sm" loading={orgCancelLoading} onclick={handleOrgCancel}>Confirm Cancellation</Button>
 			</div>
 		</div>
 	</div>
@@ -2096,8 +2215,8 @@
 				</p>
 			</div>
 			<div class="cancel-confirm__actions">
-				<Button variant="ghost" size="sm" onclick={() => (confirmPauseOpen = false)}>Keep plan active</Button>
-				<Button variant="danger" size="sm" loading={pauseLoading} onclick={handlePause}>Pause billing</Button>
+				<Button variant="ghost" size="sm" onclick={() => (confirmPauseOpen = false)}>Keep Plan Active</Button>
+				<Button variant="danger" size="sm" loading={pauseLoading} onclick={handlePause}>Pause Billing</Button>
 			</div>
 		</div>
 	</div>
@@ -2558,6 +2677,11 @@
 	.btn-link:hover { opacity: 0.8; }
 
 	/* Notifications */
+	.notif-locked { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border-default); }
+	.notif-locked__tag {
+		font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+		color: var(--text-tertiary); padding: 3px 8px; border: 1px solid var(--border-default); border-radius: var(--radius-sm);
+	}
 	.notif-list {
 		display: flex;
 		flex-direction: column;

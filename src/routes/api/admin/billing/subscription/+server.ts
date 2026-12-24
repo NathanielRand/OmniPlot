@@ -5,7 +5,6 @@ import { stripe, connectedAccount } from '$lib/server/stripe';
 import { getAdminDb, verifyIdToken } from '$lib/server/firebase-admin';
 import { FieldValue } from 'firebase-admin/firestore';
 import { tierFromSubscription } from '$lib/server/stripe-ledger';
-import { sendCancellationEmail } from '$lib/server/email';
 
 type Action = 'cancel_at_period_end' | 'cancel_now' | 'resume' | 'pause' | 'unpause';
 
@@ -57,11 +56,8 @@ export const POST: RequestHandler = async ({ request }) => {
 				{ merge: true },
 			);
 
-			try {
-				const userData = (await getAdminDb().doc(`users/${uid}`).get()).data() ?? {};
-				const accessUntil = userData.subscription?.currentPeriodEnd?.toDate?.() ?? new Date();
-				await sendCancellationEmail(userData.email ?? '', userData.displayName ?? '', 'your plan', accessUntil);
-			} catch { /* non-fatal */ }
+			// The cancellation email is sent by the Stripe webhook off the real
+			// subscription transition — sending here too would double-send.
 
 		} else if (action === 'cancel_now') {
 			await stripe.subscriptions.cancel(subId, {}, connectedAccount);

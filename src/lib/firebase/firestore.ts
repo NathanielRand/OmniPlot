@@ -1,6 +1,7 @@
 // ─────────────────────────────────────────────
 // OmniPlot — FIRESTORE HELPERS
 // ─────────────────────────────────────────────
+import { sanitizeNotificationPrefs } from "$lib/billing-notices";
 import { resolveProjectType } from "$lib/utils/patternType";
 import {
 	collection,
@@ -158,6 +159,7 @@ export function toUserProfile(id: string, data: DocumentData): UserProfile {
 			units: data.preferences?.units ?? "inches",
 			autoNest: data.preferences?.autoNest ?? true,
 		},
+		notificationPrefs: sanitizeNotificationPrefs(data.notificationPrefs),
 		activeSessionId: data.activeSessionId ?? null,
 		shopId: data.shopId ?? null,
 		shopRole: data.shopRole ?? null,
@@ -1131,6 +1133,7 @@ export function toOrganization(id: string, data: DocumentData): Organization {
 		stripeCustomerId: data.stripeCustomerId ?? null,
 		stripePriceId: data.stripePriceId ?? null,
 		subscriptionStatus: data.subscriptionStatus ?? null,
+		cancelAtPeriodEnd: data.cancelAtPeriodEnd ?? false,
 		currentPeriodEnd: data.currentPeriodEnd ? fromTimestamp(data.currentPeriodEnd) : null,
 		createdAt: fromTimestamp(data.createdAt),
 		updatedAt: fromTimestamp(data.updatedAt),

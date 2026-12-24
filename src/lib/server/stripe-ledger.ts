@@ -3,6 +3,7 @@ import { stripe, connectedAccount } from '$lib/server/stripe';
 import { getAdminDb } from '$lib/server/firebase-admin';
 import { FieldValue } from 'firebase-admin/firestore';
 import { DEFAULT_PLAN_SETTINGS } from '$lib/plans';
+import { isCancelScheduled } from '$lib/billing-notices';
 
 export const PAID_TIERS = ['lite', 'pro'] as const;
 export type PaidTier = typeof PAID_TIERS[number];
@@ -79,9 +80,19 @@ export async function syncSubscriptionToFirestore(sub: Stripe.Subscription): Pro
 	const status            = sub.status;
 	const item               = sub.items.data[0];
 	const priceId            = item?.price.id ?? '';
-	const periodEnd          = item?.current_period_end ? new Date(item.current_period_end * 1000) : null;
 	const trialEnd           = sub.trial_end ? new Date(sub.trial_end * 1000) : null;
-	const cancelAtPeriodEnd  = sub.cancel_at_period_end ?? false;
+	const terminal           = TERMINAL_STATUSES.has(status);
+	// Either field means "scheduled to cancel" — the Billing Portal can set
+	// `cancel_at` instead of `cancel_at_period_end`. When it's a fixed
+	// `cancel_at`, that (not the period end) is when access stops.
+	// A dead subscription has nothing left to cancel or renew, so both are
+	// cleared — otherwise the UI says "Cancels on <past date>" / "Access until
+	// <future date>" for a plan that's already gone.
+	const cancelAtPeriodEnd  = !terminal && isCancelScheduled(sub);
+	const periodEnd          = terminal
+		? null
+		: sub.cancel_at ? new Date(sub.cancel_at * 1000)
+		: item?.current_period_end ? new Date(item.current_period_end * 1000) : null;
 	// `pause_collection` (self-service "pause billing") does NOT change
 	// `status` — Stripe leaves it 'active' and keeps generating invoices
 	// (voided/marked uncollectible, per `behavior`). `status === 'paused'` is
@@ -111,6 +122,11 @@ export async function syncSubscriptionToFirestore(sub: Stripe.Subscription): Pro
 			return false;
 		}
 
+		// A late `customer.subscription.deleted` for an account that's already
+		// been deleted must not `set(merge)` a ghost profile back into
+		// existence (which would also let them sign in to a fresh free account
+		// under the old uid's billing fields).
+		if (!userSnap.exists && terminal) return false;
 		if (userSnap.exists && !userSnap.data()?.email) {
 			const customerId = typeof sub.customer === 'string' ? sub.customer : sub.customer.id;
 			try {
@@ -127,6 +143,7 @@ export async function syncSubscriptionToFirestore(sub: Stripe.Subscription): Pro
 		const orgData = (await db.doc(`orgs/${orgId}`).get()).data() ?? {};
 		const currentSubId: string = orgData.stripeSubscriptionId ?? '';
 		if (currentSubId && currentSubId !== sub.id && !ENTITLED_STATUSES.has(status)) return false;
+		if (!Object.keys(orgData).length && terminal) return false;
 
 		// Plan/seats follow the price, so a plan change (in-app or portal)
 		// actually changes the team's plan and seat pool — previously only
@@ -138,6 +155,7 @@ export async function syncSubscriptionToFirestore(sub: Stripe.Subscription): Pro
 			stripeSubscriptionId: sub.id,
 			stripePriceId:        priceId,
 			subscriptionStatus:   status,
+			cancelAtPeriodEnd,
 			currentPeriodEnd:     periodEnd,
 			updatedAt:            FieldValue.serverTimestamp(),
 		}, { merge: true });
@@ -154,7 +172,7 @@ export async function syncSubscriptionToFirestore(sub: Stripe.Subscription): Pro
 		// subscribers stuck on free.
 		const isPaused = status === 'paused' || collectionPaused;
 		let tierPatch: { tier?: string } = {};
-		if (isPaused || TERMINAL_STATUSES.has(status)) {
+		if (isPaused || terminal) {
 			tierPatch = { tier: 'free' };
 		} else if (ENTITLED_STATUSES.has(status)) {
 			const tier = await tierFromSubscription(sub);

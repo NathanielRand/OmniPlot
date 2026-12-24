@@ -389,7 +389,15 @@ ${invoicePdfUrl ? cta('Download invoice PDF', invoicePdfUrl) : ''}
 	);
 }
 
-// ─── Cancellation Email ───────────────────────
+// ─── Financial notices ────────────────────────
+// Account-critical billing emails. These are NEVER subject to notification
+// preferences (see billing-notify.ts) — a customer must always hear about a
+// charge, a failed payment or a change to their subscription.
+
+/** "Sam, your" — or just "Your" when there's no display name (never "there, your"). */
+const you = (displayName: string) => (displayName?.trim() ? `${escapeHtml(firstName(displayName))}, your` : 'Your');
+const BILLING_URL = `${APP_URL}/settings?tab=billing`;
+const SUPPORT_LINE = `Questions about billing? <a href="${APP_URL}/support" style="color:#a0a8bc;text-decoration:underline;">Chat with support</a> — we reply within one business day.`;
 
 export async function sendCancellationEmail(
 	to: string,
@@ -398,24 +406,168 @@ export async function sendCancellationEmail(
 	accessUntil: Date,
 ): Promise<void> {
 	const untilStr = fmtDate(accessUntil);
+	const plan     = escapeHtml(planName);
 	const content  = `
 ${alertBox('Your subscription is scheduled to cancel at the end of your billing period.', 'warning')}
-${heading('Subscription cancelled')}
-${subtext(`Your ${planName} access continues until ${untilStr}. After that, your account reverts to the free plan.`)}
+${heading('Cancellation Scheduled')}
+${subtext(`${you(displayName)} ${plan} access continues until ${untilStr}. You won't be charged again, and after that your account reverts to the Free plan.`)}
 ${infoBox([
-	['Plan cancelled',  planName],
-	['Access until',    untilStr],
+	['Plan',         plan],
+	['Access until', untilStr],
+	['Next charge',  'None'],
 ])}
-${cta('Reactivate subscription', `${APP_URL}/settings?tab=billing`)}
+${cta('Keep My Plan', BILLING_URL)}
 ${divider()}
-${bodyText('Changed your mind? You can reactivate anytime before your access ends.')}
+${bodyText('Changed your mind? You can undo the cancellation anytime before your access ends — nothing else changes.')}
+${bodyText(SUPPORT_LINE)}
 <tr><td style="height:16px;"></td></tr>`;
 
 	await sendEmail(
 		to,
-		'Your OmniPlot subscription has been cancelled',
+		'Your OmniPlot cancellation is scheduled',
 		base(`Your access continues until ${untilStr}.`, content),
 	);
+}
+
+export async function sendReactivatedEmail(
+	to: string,
+	displayName: string,
+	planName: string,
+	nextChargeDate: Date | null,
+): Promise<void> {
+	const plan = escapeHtml(planName);
+	const rows: [string, string][] = [['Plan', plan]];
+	if (nextChargeDate) rows.push(['Next renewal', fmtDate(nextChargeDate)]);
+	const content = `
+${alertBox('Your cancellation was undone — your plan will keep renewing.', 'success')}
+${heading('Plan Reactivated')}
+${subtext(`${you(displayName)} ${plan} plan is back on and will renew as normal.`)}
+${infoBox(rows)}
+${cta('View Billing', BILLING_URL)}
+${bodyText(SUPPORT_LINE)}
+<tr><td style="height:16px;"></td></tr>`;
+
+	await sendEmail(to, 'Your OmniPlot plan will keep renewing', base('Your cancellation was undone.', content));
+}
+
+export async function sendPlanEndedEmail(
+	to: string,
+	displayName: string,
+	planName: string,
+	endedOn: Date,
+): Promise<void> {
+	const plan    = escapeHtml(planName);
+	const content = `
+${alertBox('Your subscription has ended.', 'warning')}
+${heading('Your Plan Has Ended')}
+${subtext(`${you(displayName)} ${plan} subscription ended on ${fmtDate(endedOn)} and your account is now on the Free plan. You won't be charged again. Your patterns and job history are still here.`)}
+${cta('Resubscribe', BILLING_URL)}
+${divider()}
+${bodyText(SUPPORT_LINE)}
+<tr><td style="height:16px;"></td></tr>`;
+
+	await sendEmail(to, 'Your OmniPlot subscription has ended', base('Your plan has ended — no further charges.', content));
+}
+
+export async function sendUpcomingRenewalEmail(
+	to: string,
+	displayName: string,
+	planName: string,
+	amount: number,
+	currency: string,
+	chargeDate: Date,
+	card: string | null,
+): Promise<void> {
+	const formatted = fmtAmount(amount, currency);
+	const plan      = escapeHtml(planName);
+	const rows: [string, string][] = [
+		['Plan',        plan],
+		['Amount',      formatted],
+		['Charge date', fmtDate(chargeDate)],
+	];
+	if (card) rows.push(['Payment method', escapeHtml(card)]);
+	const content = `
+${heading('Upcoming Charge')}
+${subtext(`${you(displayName)} ${plan} plan renews on ${fmtDate(chargeDate)}. We'll charge ${formatted} to your saved payment method — no action needed.`)}
+${infoBox(rows)}
+${cta('Manage Billing', BILLING_URL)}
+${divider()}
+${bodyText("Don't want to renew? You can cancel before the charge date and you won't be billed.")}
+${bodyText(SUPPORT_LINE)}
+<tr><td style="height:16px;"></td></tr>`;
+
+	await sendEmail(to, `Upcoming OmniPlot charge — ${formatted} on ${fmtDate(chargeDate)}`, base(`${formatted} will be charged on ${fmtDate(chargeDate)}.`, content));
+}
+
+export async function sendPaymentFailedEmail(
+	to: string,
+	displayName: string,
+	planName: string,
+	amount: number,
+	currency: string,
+	nextAttempt: Date | null,
+	card: string | null,
+): Promise<void> {
+	const formatted = fmtAmount(amount, currency);
+	const plan      = escapeHtml(planName);
+	const rows: [string, string][] = [['Plan', plan], ['Amount due', formatted]];
+	if (card) rows.push(['Payment method', escapeHtml(card)]);
+	rows.push(['Next attempt', nextAttempt ? fmtDate(nextAttempt) : 'None scheduled']);
+	const content = `
+${alertBox("We couldn't process your payment.", 'danger')}
+${heading('Payment Failed')}
+${subtext(`${you(displayName)} ${formatted} payment for ${plan} didn't go through. ${nextAttempt ? `We'll try again on ${fmtDate(nextAttempt)}.` : 'We will not retry automatically.'} Update your card now to keep your plan active.`)}
+${infoBox(rows)}
+${cta('Update Payment Method', BILLING_URL, '#ff4d6d')}
+${divider()}
+${bodyText(SUPPORT_LINE)}
+<tr><td style="height:16px;"></td></tr>`;
+
+	await sendEmail(to, `Action needed: your OmniPlot payment failed`, base(`Your ${formatted} payment didn't go through.`, content));
+}
+
+export async function sendPaymentActionRequiredEmail(
+	to: string,
+	displayName: string,
+	planName: string,
+	amount: number,
+	currency: string,
+	confirmUrl: string | null,
+): Promise<void> {
+	const formatted = fmtAmount(amount, currency);
+	const plan      = escapeHtml(planName);
+	const content = `
+${alertBox('Your bank needs you to confirm this payment.', 'warning')}
+${heading('Confirm Your Payment')}
+${subtext(`${you(displayName)} bank requires extra verification before we can charge ${formatted} for ${plan}. Confirm it to keep your plan active.`)}
+${cta('Confirm Payment', confirmUrl ?? BILLING_URL)}
+${divider()}
+${bodyText(SUPPORT_LINE)}
+<tr><td style="height:16px;"></td></tr>`;
+
+	await sendEmail(to, 'Action needed: confirm your OmniPlot payment', base(`Confirm your ${formatted} payment.`, content));
+}
+
+export async function sendTrialEndingEmail(
+	to: string,
+	displayName: string,
+	planName: string,
+	trialEnd: Date,
+	amount: number | null,
+	currency: string,
+): Promise<void> {
+	const plan = escapeHtml(planName);
+	const rows: [string, string][] = [['Plan', plan], ['Trial ends', fmtDate(trialEnd)]];
+	if (amount !== null) rows.push(['First charge', fmtAmount(amount, currency)]);
+	const content = `
+${heading('Your Trial Is Ending')}
+${subtext(`${you(displayName)} ${plan} trial ends on ${fmtDate(trialEnd)}.${amount !== null ? ` After that we'll charge ${fmtAmount(amount, currency)} to your saved payment method.` : ''} Cancel before then if you don't want to continue.`)}
+${infoBox(rows)}
+${cta('Manage Billing', BILLING_URL)}
+${bodyText(SUPPORT_LINE)}
+<tr><td style="height:16px;"></td></tr>`;
+
+	await sendEmail(to, `Your OmniPlot trial ends ${fmtDate(trialEnd)}`, base(`Your trial ends on ${fmtDate(trialEnd)}.`, content));
 }
 
 // ─── Refund Email ─────────────────────────────
