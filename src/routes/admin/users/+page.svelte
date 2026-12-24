@@ -682,7 +682,7 @@
 							{/if}
 						</div>
 
-						{#if detail.subscription.stripeSubscriptionId && (detail.subscription.status === "active" || detail.subscription.status === "trialing" || detail.subscription.status === "past_due")}
+						{#if detail.subscription.stripeSubscriptionId && (detail.subscription.status === "active" || detail.subscription.status === "trialing" || detail.subscription.status === "past_due" || detail.subscription.status === "unpaid")}
 							<div class="sub-actions">
 								{#if detail.subscription.pausedCollection}
 									<button
@@ -731,6 +731,9 @@
 									{drawerAction === "sub_cancel_now" ? "Canceling…" : "Cancel immediately"}
 								</button>
 							</div>
+						{:else if detail.subscription.status === "canceled" || detail.subscription.status === "incomplete_expired"}
+							<!-- Stripe cannot revive an ended subscription; the user starts a new one. -->
+							<p style="margin:10px 0 0;font-size:0.75rem;color:var(--text-tertiary)">This subscription has ended. The user can resubscribe from Settings → Billing.</p>
 						{/if}
 					</div>
 				{/if}

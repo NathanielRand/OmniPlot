@@ -90,7 +90,7 @@ export interface Organization {
 	seats: number; // org-wide pool, shared across every shop under it
 	stripeCustomerId: string | null;
 	stripePriceId: string | null;
-	subscriptionStatus: "active" | "canceled" | "past_due" | "trialing" | null;
+	subscriptionStatus: "active" | "canceled" | "past_due" | "trialing" | "unpaid" | "incomplete" | "incomplete_expired" | null;
 	cancelAtPeriodEnd: boolean;
 	currentPeriodEnd: Date | null;
 	createdAt: Date;
@@ -152,7 +152,7 @@ export interface Shop {
 	// Stripe billing lives on the shop, not individual users
 	stripeCustomerId: string | null;
 	stripePriceId: string | null;
-	subscriptionStatus: "active" | "canceled" | "past_due" | "trialing" | null;
+	subscriptionStatus: "active" | "canceled" | "past_due" | "trialing" | "unpaid" | "incomplete" | "incomplete_expired" | null;
 	currentPeriodEnd: Date | null;
 	createdAt: Date;
 	updatedAt: Date;

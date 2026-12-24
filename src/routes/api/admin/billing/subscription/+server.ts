@@ -61,9 +61,11 @@ export const POST: RequestHandler = async ({ request }) => {
 
 		} else if (action === 'cancel_now') {
 			await stripe.subscriptions.cancel(subId, {}, connectedAccount);
+			// Never demote an admin account just because their billing ended.
+			const targetTier = (await getAdminDb().doc(`users/${uid}`).get()).data()?.tier;
 			await getAdminDb().doc(`users/${uid}`).set(
 				{
-					tier: 'free',
+					...(targetTier === 'admin' ? {} : { tier: 'free' }),
 					subscription: { status: 'canceled', cancelAtPeriodEnd: false, currentPeriodEnd: null },
 					updatedAt: FieldValue.serverTimestamp(),
 				},
@@ -71,7 +73,20 @@ export const POST: RequestHandler = async ({ request }) => {
 			);
 
 		} else if (action === 'resume') {
-			await stripe.subscriptions.update(subId, { cancel_at_period_end: false }, connectedAccount);
+			// An ended subscription can't be revived in Stripe — the user has to
+			// start a new one from Settings → Billing.
+			const current = await stripe.subscriptions.retrieve(subId, {}, connectedAccount);
+			if (current.status === 'canceled' || current.status === 'incomplete_expired') {
+				return json({ error: 'This subscription has already ended. The user can resubscribe from Settings → Billing.' }, { status: 409 });
+			}
+			// Stripe rejects setting both fields. A cancellation scheduled in the
+			// portal uses `cancel_at`, which `cancel_at_period_end:false` does not
+			// clear — send exactly the one that is set.
+			await stripe.subscriptions.update(
+				subId,
+				current.cancel_at_period_end ? { cancel_at_period_end: false } : { cancel_at: '' },
+				connectedAccount,
+			);
 			await getAdminDb().doc(`users/${uid}`).set(
 				{ subscription: { cancelAtPeriodEnd: false }, updatedAt: FieldValue.serverTimestamp() },
 				{ merge: true },

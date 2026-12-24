@@ -1279,12 +1279,12 @@
 					<div class="billing-plan__actions">
 						{#if tier !== "pro" && tier !== "admin"}
 							<Button variant="primary" size="sm" onclick={uiStore.openPricing}>
-								Upgrade Plan
+								{sub?.status === "canceled" || sub?.status === "incomplete_expired" ? "Resubscribe" : "Upgrade Plan"}
 								</Button>
 						{/if}
 						{#if sub?.stripeCustomerId}
-							<Button variant="secondary" size="sm" loading={portalLoading} onclick={() => handlePortal("individual")}>
-								Manage Billing
+							<Button variant={sub?.status === "past_due" || sub?.status === "unpaid" ? "danger" : "secondary"} size="sm" loading={portalLoading} onclick={() => handlePortal("individual")}>
+								{sub?.status === "past_due" || sub?.status === "unpaid" ? "Update Payment" : "Manage Billing"}
 								</Button>
 								{/if}
 								{#if sub?.pausedCollection}
@@ -1634,7 +1634,7 @@
 										Cancel Plan
 									</Button>
 								{/if}
-							{:else if orgStatus === "past_due"}
+							{:else if orgStatus === "past_due" || orgStatus === "unpaid"}
 								<Button variant="danger" size="sm" loading={portalLoading} onclick={() => handlePortal("org")}>
 									Update Payment
 									</Button>
@@ -1643,7 +1643,7 @@
 									</Button>
 							{:else if org}
 								<Button variant="primary" size="sm" loading={checkoutLoading} onclick={() => redirectToOrgCheckout(org!.id, orgPlan)}>
-									Activate plan
+									{orgStatus === "canceled" || orgStatus === "incomplete_expired" ? "Resubscribe" : "Activate Plan"}
 								</Button>
 							{/if}
 						{/if}
